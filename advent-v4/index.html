@@ -68,15 +68,22 @@ h2{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase
 .efiry::before{top:0}.efiry::after{bottom:0}
 .sol{font-size:20px;font-weight:600;line-height:1.35;margin:0 auto 28px;max-width:320px}
 .etime{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--zol);margin:0 auto 8px;max-width:300px}
-.ec{padding:32px 0 0}
-.ec+.ec::before{content:"";display:block;width:40px;height:1px;background:var(--zol);margin:0 auto 40px}
-.ec .d b{display:block;font-family:"Druk",Impact,sans-serif;font-weight:500;font-size:56px;line-height:.9;color:var(--zol)}
-.ec .d span{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-top:6px}
-.ec .d em{display:none;margin:8px auto 0;width:max-content;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--zol2);border:1px solid var(--zol);border-radius:6px;padding:4px 8px}
+.ecards{display:grid;gap:12px;margin:28px 0 0;text-align:left}
+.ec{display:grid;grid-template-columns:72px 1fr;gap:0 14px;align-items:center;padding:16px;border-radius:16px;background:linear-gradient(160deg,#2a4f3b,#1a3326);border:1px solid rgba(201,161,90,.7)}
+.ec .d{text-align:center;border-right:1px solid rgba(201,161,90,.45);padding-right:12px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.ec .d b{display:block;font-family:"Druk",Impact,sans-serif;font-weight:500;font-size:48px;line-height:.85;color:var(--zol)}
+.ec .d span{display:block;font-size:12px;font-weight:700;text-transform:uppercase;margin-top:6px;letter-spacing:.04em}
+.ec .d em{display:none;font-style:normal;margin-top:8px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--zol2);border:1px solid var(--zol);border-radius:6px;padding:3px 4px;line-height:1.2}
 .ec.past .d b{opacity:.45}.ec.past .d em{display:block}
-.ec .fl{font-size:30px;margin:12px 0 0}
-.ec h3{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase;font-size:26px;line-height:1;margin:12px auto 12px;max-width:320px}
-.ec p{margin:0 auto 16px;max-width:320px;font-size:15px;line-height:1.5;color:#efe4cf}
+.ec .fl{font-size:22px;margin:0 0 2px;color:var(--zol2);line-height:1}
+.ec h3{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase;font-size:22px;line-height:1;margin:0 0 6px}
+.ec .s{margin:0;font-size:15px;line-height:1.4;color:#efe4cf}
+.ec details{grid-column:1/-1;margin-top:12px;border-top:1px solid rgba(201,161,90,.35);padding-top:10px}
+.ec summary{cursor:pointer;list-style:none;font-size:14px;font-weight:700;color:var(--zol2);min-height:32px;display:flex;align-items:center;gap:6px}
+.ec summary::-webkit-details-marker{display:none}
+.ec summary::after{content:"›";transform:rotate(90deg);transition:transform .2s}
+.ec details[open] summary::after{transform:rotate(-90deg)}
+.ec details p{margin:8px 0 0;font-size:15px;line-height:1.5;color:#efe4cf}
 .yu2{margin:40px auto 0}
 .yu2 img{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:50% 40%;border:2px solid var(--zol);margin:0 auto}
 .yu2 .gv{font-size:32px;margin:12px 0 4px}
@@ -125,13 +132,15 @@ h2{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase
 .who{background:var(--barhat);margin-top:96px;padding:80px 24px 72px}
 .who .ph{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 40%;border:2px solid var(--zol);margin:0 auto 18px}
 .who h3{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase;font-size:36px;line-height:.95;margin:64px auto 28px;max-width:320px}
-.rv{position:relative;margin:0 0 -16px;padding:10px;border-radius:16px;background:linear-gradient(#fbf3e2,#efdfbd);border:1px solid var(--zol);box-shadow:0 10px 24px rgba(0,0,0,.3)}
-.rv:nth-child(odd){transform:rotate(-1deg)}.rv:nth-child(even){transform:rotate(1deg)}
+.rvs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -24px;padding:6px 24px 14px;scroll-padding:0 24px;align-items:flex-start;overscroll-behavior-x:contain;overflow-y:hidden;transition:height .3s ease}
+.rvs::-webkit-scrollbar{display:none}
+.rv{flex:0 0 100%;scroll-snap-align:center;margin:0;padding:10px;border-radius:16px;background:linear-gradient(#fbf3e2,#efdfbd);border:1px solid var(--zol);box-shadow:0 10px 24px rgba(0,0,0,.3)}
 .rv img{border-radius:10px;width:100%}
-.rv figcaption{margin:10px 6px 6px;font-size:13px;font-weight:600;color:#8a6a2d}
-.rvs{display:grid;gap:0}
-.rvs .rv+.rv{margin-top:0}
-.rvs figure:not(:last-child){margin-bottom:12px}
+.rv figcaption{margin:10px 6px 6px;font-size:14px;font-weight:600;color:#8a6a2d}
+.rnav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:10px}
+.rnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--zol);background:rgba(0,0,0,.18);color:var(--sl);font-size:24px;line-height:1;cursor:pointer}
+.rnav button:disabled{opacity:.35;cursor:default}
+.rnav span{min-width:56px;font-size:15px;font-weight:700;color:var(--zol2);font-variant-numeric:tabular-nums}
 .who .end{font-size:34px;margin:44px 0 0}
 
 /* 5. свиток цены */
@@ -213,7 +222,7 @@ footer a{color:var(--zol2)}
   <h2>Три живых эфира со мной</h2>
   <p class="p">Раскрываю свою AI-систему, отвечаю на вопросы и помогаю составить план под твою задачу</p>
   <p class="etime">Все эфиры в 20:00 по Москве, 12:00 по Майами</p>
-  <div id="ecards"></div>
+  <div class="ecards" id="ecards"></div>
   <div class="yu2">
     <img src="img/yulia-ava.jpg" alt="Юля Малина">
     <p class="gv">разборы</p>
@@ -253,7 +262,7 @@ footer a{color:var(--zol2)}
   <h2>Кто ведёт клуб</h2>
   <p class="p">Юля Малина. Живу в США и обучаю работе с нейросетями. Мой блог и бизнес ведёт команда ИИ-агентов. Мои программы прошли больше 700 человек.</p>
   <h3>Они уже отдали рутину нейросети</h3>
-  <div class="rvs">
+  <div class="rvs" id="rvs">
     <figure class="rv"><img src="img/otz-1.jpg" alt="Отзыв Натальи"><figcaption>Наталья: документы для клиентов за несколько минут</figcaption></figure>
     <figure class="rv"><img src="img/otz-2.jpg" alt="Отзыв Тати"><figcaption>Тати: бот ловит заявки на дизайн и готовит ответы</figcaption></figure>
     <figure class="rv"><img src="img/otz-3.jpg" alt="Отзыв Александры"><figcaption>Александра: агент ведёт дневник сделок трейдера</figcaption></figure>
@@ -261,6 +270,7 @@ footer a{color:var(--zol2)}
     <figure class="rv"><img src="img/otz-5.jpg" alt="Отзыв Эльвиры"><figcaption>Эльвира: распаковка, которая окупила курс</figcaption></figure>
     <figure class="rv"><img src="img/otz-6.jpg" alt="Отзыв ученицы марафона"><figcaption>Ученица марафона: четыре агента вместо одного</figcaption></figure>
   </div>
+  <div class="rnav"><button type="button" id="rPrev" aria-label="Предыдущий отзыв">‹</button><span id="rNum" aria-live="polite">1 / 6</span><button type="button" id="rNext" aria-label="Следующий отзыв">›</button></div>
   <p class="gv end">Теперь твоя очередь</p>
 </section>
 
@@ -327,9 +337,9 @@ const F=[
  ['Твой первый помощник появится раньше, чем уберёшь ёлку. Собираем его в субботу, 12 декабря.',12]
 ];
 const EF=[
- {d:12,w:'Сб',t:'Нейросети: с чего начать и что отдать им первым',p:['С чего начать, если открываешь их впервые. Личные ассистенты: что они умеют и какие задачи отдать им первыми.','Собираем твоего ИИ-помощника: готовит ответы клиентам, разбирает дела, напоминает о важном, работает 24/7 с твоего телефона.','И покажу, что можно собрать под любую задачу: стилиста, сайт про стиль, питание или дисциплину, дашборд целей, CRM, свою платформу.']},
- {d:17,w:'Чт',fl:'флагманский эфир',t:'Моя AI-система изнутри',p:['Раскрываю контент-машину от идеи до выложенного ролика. Внутри команда ИИ-агентов: главный агент раздаёт задачи, остальные ведут воронки, контент, выкладку и монтаж.','На примере контента разберём, как собрать свои ИИ-решения.','В подарок моя база того, что залетает: хуки, рабочие конструкции, во сколько выкладывать, что лучше не выкладывать и работают ли хэштеги.']},
- {d:22,w:'Вт',t:'Финал: всё для твоего контента',p:['Как набрать насмотренность, собирать карусели и монтировать ролики. Копирайтинг и картинки, как анализировать свой инстаграм.','Искусство общения с нейросетью: как ставить задачу, чтобы она поняла тебя с первого раза.','И подарок для монтажа. Что это, расскажу ближе к эфиру.']}
+ {d:12,w:'Сб',s:'С чего начать, если открываешь их впервые.',t:'Нейросети: с чего начать и что отдать им первым',p:['С чего начать, если открываешь их впервые. Личные ассистенты: что они умеют и какие задачи отдать им первыми.','Собираем твоего ИИ-помощника: готовит ответы клиентам, разбирает дела, напоминает о важном, работает 24/7 с твоего телефона.','И покажу, что можно собрать под любую задачу: стилиста, сайт про стиль, питание или дисциплину, дашборд целей, CRM, свою платформу.']},
+ {d:17,w:'Чт',s:'Раскрываю контент-машину от идеи до выложенного ролика.',fl:'флагманский эфир',t:'Моя AI-система изнутри',p:['Раскрываю контент-машину от идеи до выложенного ролика. Внутри команда ИИ-агентов: главный агент раздаёт задачи, остальные ведут воронки, контент, выкладку и монтаж.','На примере контента разберём, как собрать свои ИИ-решения.','В подарок моя база того, что залетает: хуки, рабочие конструкции, во сколько выкладывать, что лучше не выкладывать и работают ли хэштеги.']},
+ {d:22,w:'Вт',s:'Как набрать насмотренность, собирать карусели и монтировать ролики.',t:'Финал: всё для твоего контента',p:['Как набрать насмотренность, собирать карусели и монтировать ролики. Копирайтинг и картинки, как анализировать свой инстаграм.','Искусство общения с нейросетью: как ставить задачу, чтобы она поняла тебя с первого раза.','И подарок для монтажа. Что это, расскажу ближе к эфиру.']}
 ];
 const SURPRISE='Ты приятно удивишься. Весь 2027 год тебя будет поддерживать твоя ИИ-команда, и она уже ждёт тебя.';
 /* календарь: день: [название, текст] ; s = сюрприз, e = эфир */
@@ -367,6 +377,13 @@ const WD=['вс','пн','вт','ср','чт','пт','сб'];
 const WDV=['в воскресенье','в понедельник','во вторник','в среду','в четверг','в пятницу','в субботу'];
 const wd=d=>new Date(Date.UTC(2026,11,d)).getUTCDay();
 
+/* отзывы: листалка */
+{const tr=$('rvs'),items=[...tr.children],pv=$('rPrev'),nx=$('rNext'),num=$('rNum');
+ const cur=()=>Math.round(tr.scrollLeft/(items[0].offsetWidth+12));
+ const upd=()=>{const i=cur();tr.style.height=(items[i].offsetHeight+20)+'px';num.textContent=(i+1)+' / '+items.length;pv.disabled=i<=0;nx.disabled=i>=items.length-1};
+ const go=i=>items[Math.max(0,Math.min(items.length-1,i))].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+ pv.onclick=()=>go(cur()-1);nx.onclick=()=>go(cur()+1);tr.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);items.forEach(f=>f.querySelector('img').addEventListener('load',upd));upd();}
+
 /* подзаголовок строго в две строки: уменьшаем кегль, пока обе строки влезают */
 const fitSub=()=>{const s=$('sub'),max=Math.min(20,innerWidth*.05);let fs=max;s.style.fontSize=fs+'px';const w=s.clientWidth;
  while(fs>11&&[...s.children].some(c=>c.offsetWidth>w)){fs-=.25;s.style.fontSize=fs+'px'}};
@@ -374,7 +391,7 @@ fitSub();addEventListener('resize',fitSub);
 
 /* эфиры */
 const past=d=>day>d||(day===d&&hour>=23);
-$('ecards').innerHTML=EF.map(e=>`<article class="ec${past(e.d)?' past':''}"><div class="d"><b>${e.d}</b><span>${e.w} · декабря</span><em>Запись внутри</em></div>${e.fl?`<p class="gv fl">${e.fl}</p>`:''}<h3>${e.t}</h3>${e.p.map(x=>`<p>${x}</p>`).join('')}</article>`).join('');
+$('ecards').innerHTML=EF.map(e=>`<article class="ec${past(e.d)?' past':''}"><div class="d"><b>${e.d}</b><span>${e.w} · дек</span><em>Запись внутри</em></div><div>${e.fl?`<p class="gv fl">${e.fl}</p>`:''}<h3>${e.t}</h3><p class="s">${e.s}</p></div><details><summary>Подробнее</summary>${e.p.map(x=>`<p>${x}</p>`).join('')}</details></article>`).join('');
 if(day>=23)$('live2').hidden=true;
 $('why').textContent=whyLine(day);
 
