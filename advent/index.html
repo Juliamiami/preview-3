@@ -4,106 +4,137 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI-адвент Юли Малины · 7-25 декабря</title>
-<meta name="description" content="19 подарков и 3 живых эфира со мной к 2027 году. Каждый день в 14:00 по Москве открывается окно: нейросеть делает за тебя одно дело.">
+<meta name="description" content="19 подарков и 3 живых эфира со мной к 2027 году.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AI-адвент Юли Малины">
 <meta property="og:description" content="19 подарков и 3 живых эфира со мной к 2027 году">
 <meta property="og:image" content="https://juliamiami.github.io/preview-3/advent/img/hero.jpg">
-<meta name="theme-color" content="#F6EFE4">
+<meta name="theme-color" content="#8E1624">
 <link rel="stylesheet" href="fonts.css">
 <style>
-/* Витрина 7.12: сливки основа, хвоя блоками, лак акцент, золото линии. Без чёрного, без снежинок. */
-:root{--lak:#8E1624;--barhat:#5E0E19;--hvoya:#1E3B2C;--zoloto:#C9A15A;--slivki:#F6EFE4;--txt:#3A160F;color-scheme:light}
+/* Дизайн витрины 6.12: лак, бархат, золото, хвоя для эфиров. Светлый (сливки) только свиток окна с маркой. */
+:root{--lak:#8E1624;--barhat:#5E0E19;--hvoya:#1E3B2C;--zoloto:#C9A15A;--slivki:#F6EFE4;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:#EFE5D5;color:var(--txt);font:16px/1.55 "Montserrat",system-ui,sans-serif;overflow-x:clip}
-img{max-width:100%;display:block}
-.wrap{max-width:560px;margin:0 auto;background:var(--slivki);box-shadow:0 0 0 1px rgba(201,161,90,.35);padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
-.druk{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase}
-.gv{font-family:"GoodVibes",cursive;color:var(--lak);line-height:1}
+html,body{margin:0;background:var(--barhat);color:var(--slivki);font:16px/1.55 "Montserrat",system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+.wrap{max-width:560px;margin:0 auto;background:var(--lak);box-shadow:0 0 0 1px rgba(201,161,90,.15);padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.gv{font-family:"GoodVibes",cursive;color:var(--zoloto);font-size:clamp(34px,9vw,50px);line-height:1;margin:0 0 2px}
 
-/* первый экран */
-.top{padding:calc(20px + env(safe-area-inset-top,0px)) 20px 18px;text-align:center}
-.dates{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--lak);margin:0 0 8px}
-h1{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase;color:var(--barhat);font-size:min(15vw,76px);line-height:.92;margin:0}
-h1 span{display:block;white-space:nowrap}
-.sub{font-size:min(4.6vw,20px);font-weight:600;line-height:1.35;margin:10px auto 0;max-width:24ch}
-.pill{max-width:100%;display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:8px 14px;border-radius:999px;background:var(--hvoya);color:var(--slivki);font-size:13px;font-weight:700;white-space:nowrap}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--zoloto);flex:none}
-.cta{margin:16px auto 0;max-width:360px}
-.cta small{display:block;margin-top:8px;font-size:14px}
-
-.shar{position:relative;margin:0 14px;border-radius:22px;overflow:hidden;border:1.5px solid var(--zoloto);aspect-ratio:4/5;background:#7a1220}
-.shar img{width:100%;height:100%;object-fit:cover;object-position:50% 78%}
-.shar.shaking img{animation:jolt .5s ease-in-out 3}
+/* первый экран: шар на весь экран, заголовок в небе, без расписания */
+.hero{position:relative;height:min(100svh,940px);min-height:520px;overflow:hidden;background:#5a0d18}
+.stage{position:absolute;inset:0;animation:zoom 18s ease-in-out infinite alternate}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+.stage img,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 85%}
+.stage video{opacity:0;transition:opacity .35s}
+.hero.vid .stage video{opacity:1}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero.shaking .stage img,.hero.shaking .stage video,.hero.shaking #globe{animation:jolt .45s ease-in-out 2}
 @keyframes jolt{25%{transform:translate(-6px,2px) rotate(-1.2deg) scale(1.04)}75%{transform:translate(6px,-2px) rotate(1.2deg) scale(1.04)}}
-.shk{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid var(--zoloto);background:rgba(246,239,228,.94);color:var(--barhat);font:700 15px/1 "Montserrat",sans-serif;white-space:nowrap;cursor:pointer}
-.shk i{width:10px;height:10px;border-radius:50%;background:var(--lak)}
-.cap{margin:10px 22px 0;font-size:14px;text-align:center;color:#6b4a3a}
-
-/* кнопки */
-.btn{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:999px;background:var(--lak);color:#fff;font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 6px 18px rgba(142,22,36,.28);padding:0 24px;white-space:nowrap}
-.btn:focus-visible,.shk:focus-visible,.pl:focus-visible{outline:3px solid var(--zoloto);outline-offset:3px}
+.hero .t{position:absolute;left:0;right:0;top:0;padding:calc(18px + env(safe-area-inset-top,0px)) 22px 0;text-align:center}
+.dates{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#f3e2bf;margin:8px 0 0}
+h1{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase;line-height:.95;letter-spacing:.005em;margin:0 auto;text-shadow:0 2px 14px rgba(60,5,12,.55)}
+h1 span{display:block;white-space:nowrap}
+h1 .a{font-size:min(14vw,66px)}
+h1 .b{font-size:min(11.5vw,54px);color:var(--zoloto);margin-top:2px}
+.sub{margin:8px auto 0;max-width:26ch;font-size:min(4.4vw,19px);font-weight:600;line-height:1.35;text-shadow:0 1px 10px rgba(60,5,12,.7)}
+.pill{max-width:100%;display:inline-flex;align-items:center;gap:8px;margin:12px 0 0;padding:7px 14px;border-radius:999px;background:rgba(30,59,44,.85);border:1px solid rgba(201,161,90,.7);color:var(--slivki);font-size:13px;font-weight:700;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--zoloto);flex:none}
+.shk{position:absolute;left:50%;bottom:calc(var(--bar,84px) + 16px);transform:translateX(-50%);display:flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid rgba(201,161,90,.8);background:rgba(40,8,14,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--slivki);font:700 15px/1 "Montserrat",sans-serif;white-space:nowrap;cursor:pointer;animation:nudge 3.2s ease-in-out infinite;z-index:2}
+.shk i{width:10px;height:10px;border-radius:50%;background:var(--zoloto);box-shadow:0 0 0 0 rgba(201,161,90,.7);animation:ping 1.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(201,161,90,0)}}
+@keyframes nudge{0%,86%,100%{transform:translateX(-50%) rotate(0)}89%{transform:translateX(-50%) rotate(-4deg)}93%{transform:translateX(-50%) rotate(4deg)}}
+.cap{margin:0;padding:12px 22px;background:var(--barhat);text-align:center;font-size:14px;color:#ecdcc0}
 
 /* блоки */
-.band{padding:40px 22px}
-h2{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase;color:var(--barhat);font-size:clamp(32px,9vw,44px);line-height:1;margin:0 0 16px;text-wrap:balance}
-.line{height:1px;background:linear-gradient(90deg,transparent,var(--zoloto),transparent);margin:0 22px}
-.need{margin:0;padding:0;list-style:none;display:grid;gap:12px}
-.need li{padding-left:24px;position:relative}
-.need li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:10px;border-radius:50%;border:2px solid var(--zoloto);background:var(--slivki)}
-.need b{color:var(--barhat)}
+.band{padding:44px 22px}
+h2{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase;font-size:clamp(32px,9vw,44px);line-height:1;margin:0 0 14px;text-wrap:balance}
+.lead{margin:0 0 22px;max-width:36ch}
+.steps{display:grid;gap:12px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:14px;background:rgba(94,14,25,.55);border:1px solid rgba(201,161,90,.35);border-radius:14px;padding:14px 16px;counter-increment:s}
+.steps li::before{content:counter(s);font-family:"Druk",Impact,sans-serif;font-size:40px;line-height:1;color:var(--zoloto);text-align:center}
+.who{display:grid;gap:10px}
+.who div{background:rgba(94,14,25,.55);border:1px solid rgba(201,161,90,.35);border-radius:14px;padding:14px 16px}
+.who b{display:block;color:var(--zoloto)}
 
 /* дом */
-.dom{position:relative;border-radius:18px;overflow:hidden;margin:0 -6px;border:1.5px solid var(--zoloto)}
-.pl{position:absolute;transform:translate(-50%,-50%);font-family:"Druk",Impact,sans-serif;font-size:clamp(13px,3.8vw,18px);line-height:1;color:#3a2410;background:linear-gradient(#f3dfae,#c39a52);border:0;border-radius:5px;padding:5px 7px 4px;box-shadow:0 1px 4px rgba(0,0,0,.45);cursor:pointer;min-width:30px;min-height:28px}
-.pl.today{background:linear-gradient(#fff6db,#e6c27a);box-shadow:0 0 0 3px rgba(255,236,190,.85),0 0 18px 4px rgba(255,210,130,.9)}
-.pl.ef{background:linear-gradient(#2f5a43,#1E3B2C);color:var(--slivki)}
-.hint{font-size:14px;margin:12px 0 0;color:#6b4a3a}
-.weeks{display:grid;gap:12px;margin-top:22px}
-.wk{border-left:3px solid var(--zoloto);padding:2px 0 2px 14px}
-.wk span{display:block;font-size:13px;font-weight:700;color:var(--lak)}
-.wk b{display:block;font-weight:700;font-size:16px;line-height:1.45;color:var(--barhat)}
+.dom{margin:0 -6px}
+.dom .pic{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(201,161,90,.4)}
+.dom figcaption{margin:14px 6px 0;text-align:center;font-family:"GoodVibes",cursive;color:var(--zoloto);font-size:min(7.4vw,34px);line-height:1.15;text-wrap:balance}
+.pl{position:absolute;transform:translate(-50%,-50%);font-family:"Druk",Impact,sans-serif;font-size:clamp(13px,3.8vw,17px);line-height:1;color:#3a2410;background:linear-gradient(#e9cf96,#b88d45);border:0;border-radius:4px;padding:5px 7px 4px;box-shadow:0 1px 3px rgba(0,0,0,.5);cursor:pointer;min-width:30px;min-height:28px}
+.pl.today{animation:glow 1.6s ease-in-out infinite;background:linear-gradient(#fff3cf,#e1b86a)}
+@keyframes glow{50%{box-shadow:0 0 0 4px rgba(255,214,140,.55),0 0 22px 6px rgba(255,200,110,.8)}}
+.pl.ef{background:linear-gradient(#2f5a43,#1E3B2C);color:var(--slivki);box-shadow:0 0 0 1px var(--zoloto),0 1px 3px rgba(0,0,0,.5)}
+.pl:focus-visible,.shk:focus-visible,.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hint{font-size:14px;margin:6px 0 22px;color:#ecdcc0;text-align:center}
+.weeks{display:grid;gap:10px}
+.wk{border-left:3px solid var(--zoloto);padding:4px 0 4px 14px}
+.wk span{display:block;color:#e8d3b2;font-size:13px;margin-bottom:2px;white-space:nowrap}
+.wk b{display:block;font-weight:700;font-size:16px;line-height:1.45}
 
-/* эфиры: хвоя */
-.efiry{background:var(--hvoya);color:var(--slivki)}
-.efiry h2{color:var(--slivki)}
-.e{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;padding:16px 0;border-top:1px solid rgba(201,161,90,.45)}
-.e:last-of-type{border-bottom:1px solid rgba(201,161,90,.45)}
-.e .d{font-family:"Druk",Impact,sans-serif;font-size:46px;line-height:.9;color:var(--zoloto);grid-row:span 2;min-width:2ch}
-.e .d small{display:block;font-family:"Montserrat",sans-serif;font-size:12px;color:#e9dcc3;margin-top:4px}
-.e b{font-size:17px}
-.santa{margin:18px 0 0;padding:14px 16px;border:1px solid var(--zoloto);border-radius:14px;font-size:15px}
-.santa b{color:var(--zoloto)}
-.efiry .note{font-size:14px;color:#e9dcc3;margin:14px 0 0}
+/* эфиры: главный продающий блок, хвоя */
+.efiry{background:var(--hvoya);position:relative;padding:52px 22px 46px}
+.efiry::before,.efiry::after{content:"";position:absolute;left:0;right:0;height:5px;background:repeating-linear-gradient(90deg,var(--zoloto) 0 18px,transparent 18px 26px);opacity:.75}
+.efiry::before{top:0}.efiry::after{bottom:0}
+.efiry .gv{font-size:clamp(36px,10vw,46px)}
+.efiry h2{font-size:clamp(42px,12.5vw,60px);margin-bottom:14px}
+.efiry .lead{color:#efe4cf;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
+.chips li{padding:8px 13px;border-radius:999px;background:rgba(201,161,90,.14);border:1px solid var(--zoloto);font-size:14px;font-weight:700;white-space:nowrap}
+.ecards{display:grid;gap:14px}
+.ec{display:grid;grid-template-columns:80px 1fr;gap:4px 16px;padding:18px;border-radius:18px;background:linear-gradient(160deg,#2a4f3b,#1a3326);border:1px solid rgba(201,161,90,.75);box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.ec .d{grid-row:span 2;text-align:center;border-right:1px solid rgba(201,161,90,.45);padding-right:14px}
+.ec .d b{display:block;font-family:"Druk",Impact,sans-serif;font-weight:500;font-size:60px;line-height:.85;color:var(--zoloto)}
+.ec .d span{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-top:6px}
+.ec .d em{display:block;font-style:normal;font-size:12px;color:#d8c7a2;margin-top:2px}
+.ec h3{margin:0;font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase;font-size:27px;line-height:1}
+.ec p{margin:0;font-size:15px;line-height:1.45;color:#efe4cf}
+.etime{margin:16px 0 0;font-size:14px;color:#e5d6bd;text-align:center}
+.santa{position:relative;margin:24px 0 0;padding:18px 18px 18px 98px;border-radius:18px;background:var(--lak);border:1px solid var(--zoloto);min-height:100px}
+.santa img{position:absolute;left:14px;top:50%;transform:translateY(-50%) rotate(-8deg);width:70px;height:70px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.4))}
+.santa b{display:block;color:#F0D9A6;font-size:17px}
+.santa p{margin:4px 0 0;font-size:15px}
+.allget{margin:14px 0 0;padding:16px 18px;border-radius:18px;border:1px dashed rgba(201,161,90,.85)}
+.allget b{display:block;color:#F0D9A6;font-size:15px;margin-bottom:6px}
+.allget ul{margin:0;padding:0 0 0 18px;font-size:15px}
+.host{display:grid;grid-template-columns:84px 1fr;gap:16px;align-items:center;margin:26px 0 0;padding-top:22px;border-top:1px solid rgba(201,161,90,.4)}
+.host img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 40%;border:2px solid var(--zoloto)}
+.host p{margin:0;font-size:15px;color:#efe4cf}
+.host b{color:var(--slivki)}
 
-/* цена */
-.price{text-align:center}
-.price .gv{font-size:46px}
-.big{font-family:"Druk",Impact,sans-serif;font-size:clamp(58px,17vw,84px);line-height:.95;color:var(--barhat);white-space:nowrap}
-.big small{font-size:.5em;color:var(--lak)}
-.then{margin:10px 0 0;font-size:16px}
-.gift{display:inline-block;margin:14px 0 0;padding:8px 14px;border:1.5px dashed var(--zoloto);border-radius:12px;font-weight:700;color:var(--barhat)}
+/* цена и новогодний таймер (бархат вместо чёрного) */
+.price{background:var(--barhat);text-align:center}
+.price .gv{font-size:44px}
+.big{font-family:"Druk",Impact,sans-serif;font-size:clamp(56px,17vw,84px);line-height:.95;color:var(--slivki);white-space:nowrap}
+.big small{font-size:.5em;color:var(--zoloto)}
+.timer{margin:20px auto 0;max-width:360px}
+.timer .lbl{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#F0D9A6;margin:0 0 12px}
+.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cell{position:relative;background:linear-gradient(#a01b2b,var(--lak));border-radius:12px;padding:13px 2px 9px;border:1.5px solid var(--zoloto);box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.cell::before{content:"";position:absolute;left:50%;top:-7px;width:12px;height:12px;transform:translateX(-50%) rotate(45deg);background:var(--hvoya);border:1.5px solid var(--zoloto);border-radius:2px}
+.cell b{display:block;font-family:"Druk",Impact,sans-serif;font-weight:500;font-size:40px;line-height:1;color:var(--slivki);font-variant-numeric:tabular-nums}
+.cell span{display:block;font-size:11px;font-weight:700;color:#f3e2bf;margin-top:4px}
+.then{margin:12px 0 0;font-size:15px;color:#ecdcc0}
+.gift{display:inline-block;margin:16px 0 0;padding:8px 14px;border:1.5px dashed var(--zoloto);border-radius:12px;font-weight:700;color:#F0D9A6}
+.btn{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:999px;background:linear-gradient(#f3dba4,#c9a15a);color:#3a160f;font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35);padding:0 22px;white-space:nowrap}
 .price .btn{margin:22px auto 0;max-width:340px}
-.small{font-size:14px;color:#6b4a3a;margin:12px 0 0}
-.yu{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center}
-.yu img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid var(--zoloto)}
-.yu p{margin:0}
-footer{padding:22px;text-align:center;font-size:13px;color:#6b4a3a}
-footer a{color:var(--lak)}
+.need{margin:22px auto 0;max-width:420px;text-align:left;font-size:13px;line-height:1.5;color:#e5d6bd;border-top:1px solid rgba(201,161,90,.4);padding-top:14px}
+.need b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#F0D9A6;margin-bottom:6px}
+.need ul{margin:0;padding:0 0 0 16px}
+footer{padding:22px;text-align:center;font-size:13px;color:#e0c9a6}
+footer a{color:#F0D9A6}
 
 /* нижняя плашка */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(246,239,228,.96);border-top:1px solid rgba(201,161,90,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transform:translateY(110%);transition:transform .3s}
-.bar.on{transform:none}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(94,14,25,0),rgba(70,10,19,.94) 35%)}
 .bar .in{max-width:532px;margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
-.bar .p{font-family:"Druk",Impact,sans-serif;font-size:26px;line-height:1;white-space:nowrap;color:var(--barhat)}
-.bar .p small{display:block;font-family:"Montserrat",sans-serif;font-size:12px;color:#6b4a3a;margin-top:3px}
+.bar .p{font-family:"Druk",Impact,sans-serif;font-size:26px;line-height:1;white-space:nowrap}
+.bar .p small{display:block;font-family:"Montserrat",sans-serif;font-size:12px;color:#e3cfa9;margin-top:3px;font-variant-numeric:tabular-nums}
 
-/* свиток окна */
-.veil{position:fixed;inset:0;z-index:8;background:rgba(58,22,15,.45);opacity:0;pointer-events:none;transition:opacity .25s}
+/* свиток окна: светлый, с маркой */
+.veil{position:fixed;inset:0;z-index:8;background:rgba(40,6,12,.55);opacity:0;pointer-events:none;transition:opacity .25s}
 .veil.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:0 12px calc(12px + env(safe-area-inset-bottom,0px));transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.sheet.open{transform:none}
-.scroll{position:relative;max-width:520px;margin:0 auto;padding:46px 20px 18px;background:linear-gradient(#fbf3e2,#efdfbd);color:var(--txt);border-radius:8px;box-shadow:0 -12px 40px rgba(58,22,15,.35);text-align:center;transform-origin:top}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:0 12px calc(12px + env(safe-area-inset-bottom,0px));transform:translateY(calc(100% + 80px));visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s}
+.sheet.open{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.scroll{position:relative;max-width:520px;margin:0 auto;padding:46px 20px 18px;background:linear-gradient(#fbf3e2,#efdfbd);color:#3A160F;border-radius:8px;box-shadow:0 -12px 40px rgba(30,4,8,.45);text-align:center}
 .scroll::before,.scroll::after{content:"";position:absolute;left:-6px;right:-6px;height:16px;border-radius:9px;background:linear-gradient(#e2c891,#b88d45 60%,#d9bd84)}
 .scroll::before{top:-8px}
 .scroll::after{bottom:-8px}
@@ -118,70 +149,101 @@ footer a{color:var(--lak)}
 .scroll .r a,.scroll .r button{flex:1;min-height:48px;border-radius:999px;font:800 15px/1 "Montserrat",sans-serif;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;white-space:nowrap}
 .scroll .r a{background:var(--lak);color:#fff;border:0}
 .scroll .r button{background:transparent;color:var(--barhat);border:1.5px solid var(--barhat)}
-.fimg{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid var(--zoloto);margin:0 auto 8px}
-@media(prefers-reduced-motion:reduce){.shar.shaking img,.sheet.open .scroll{animation:none}.sheet,.bar,.veil{transition:none}}
-@media(max-width:359px){.pill{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.stage,.pl.today,.shk,.shk i,.hero.shaking .stage img,.hero.shaking #globe,.sheet.open .scroll{animation:none}.sheet,.veil{transition:none}}
+@media(max-width:359px){.pill{white-space:normal}.cell b{font-size:32px}.ec{grid-template-columns:66px 1fr}.ec .d b{font-size:48px}}
 @media(min-width:700px){body{padding:24px 0}.wrap{border-radius:24px;overflow:hidden}}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<header class="top">
-  <p class="dates">7-25 декабря</p>
-  <h1><span>AI-адвент</span><span>Юли Малины</span></h1>
-  <p class="sub">19 подарков и 3 живых эфира со мной к 2027 году</p>
-  <div class="pill"><i></i>3 живых эфира. Отвечаю на твои вопросы</div>
-  <div class="cta"><a class="btn js-bot" href="https://t.me/ai_advent_yulia_bot?start=site">Войти в клуб</a><small>2 027 ₽ / 27 $ до 16 декабря включительно</small></div>
-</header>
-
-<div class="shar" id="shar">
-  <img src="img/hero.jpg" alt="Рука держит стеклянный ёлочный шар, внутри Юля у камина и пряничные человечки">
+<header class="hero" id="hero">
+  <div class="stage">
+    <img src="img/hero.jpg" alt="Рука держит стеклянный ёлочный шар, внутри Юля у камина и пряничные человечки">
+    <video id="vid" muted playsinline preload="none" aria-hidden="true"></video>
+  </div>
+  <canvas id="sn" aria-hidden="true"></canvas>
+  <canvas id="globe" aria-hidden="true"></canvas>
+  <div class="t">
+    <div class="gv">закрытый клуб</div>
+    <h1><span class="a">AI-адвент</span><span class="b">Юли Малины</span></h1>
+    <div class="dates">7-25 декабря</div>
+    <p class="sub" data-t="sub">19 подарков и 3 живых эфира со мной к 2027 году</p>
+    <div class="pill"><i></i><span data-t="pill">3 живых эфира. Отвечаю на твои вопросы</span></div>
+  </div>
   <button class="shk" id="shk" type="button"><i></i>Встряхни шар</button>
-</div>
+</header>
+<p class="cap" data-t="cap">Юля Малина. Живу в США, учу экспертов работать с нейросетями.</p>
 
-<section class="band">
-  <h2>Как это устроено</h2>
-  <ul class="need">
-    <li>Каждый день в <b>14:00 по Москве</b> (6:00 в Нью-Йорке и Майами) в доме открывается окно.</li>
-    <li>В окне готовая команда для нейросети: копируешь её, и нейросеть делает за тебя одно дело. Например, пишет текст твоим голосом, разбирает твой инстаграм, собирает контент-план, сценарии, обложки.</li>
-    <li>Всё с телефона. Первое окно про регистрацию в ChatGPT, если её ещё нет.</li>
-    <li>Окна не сгорают: все открытые доступны до 10 января, заходи, когда удобно.</li>
-  </ul>
+<section class="band" id="kak">
+  <h2>Как это работает</h2>
+  <ol class="steps" data-t="kak">
+    <li><span>Каждый день в 14:00 по Москве в доме открывается окно.</span></li>
+    <li><span>В окне готовая команда для нейросети: копируешь её, и нейросеть делает за тебя одно дело. Например, пишет текст твоим голосом, разбирает твой инстаграм, собирает контент-план.</span></li>
+    <li><span>Всё с телефона. Окна не сгорают: все открытые доступны до 10 января.</span></li>
+  </ol>
 </section>
-<div class="line"></div>
 
-<section class="band">
-  <h2>Дом с окнами</h2>
-  <div class="dom" id="dom"><img src="img/dom.jpg" alt="Заснеженный дом из красного кирпича, на окнах таблички с датами 7-25 декабря"></div>
+<section class="band" id="dlya" hidden>
+  <h2>Для кого</h2>
+  <div class="who" data-t="dlya"></div>
+</section>
+
+<section class="band" id="vnutri" style="padding-top:8px">
+  <h2>Что внутри</h2>
+  <p class="lead" data-t="vnutri" hidden></p>
+  <figure class="dom">
+    <div class="pic" id="domPic"><img src="img/dom.jpg" alt="Заснеженный дом из красного кирпича, на окнах таблички с датами 7-25 декабря"></div>
+    <figcaption data-t="domcap">Адвент-календарь уже ждёт тебя</figcaption>
+  </figure>
   <p class="hint">Нажми на окно, чтобы заглянуть внутрь.</p>
-  <div class="weeks">
+  <div class="weeks" data-t="weeks">
     <div class="wk"><span>7-13 декабря</span><b>Регистрация, бриф о себе, копирайтер твоим голосом, жёсткий критик, новогодняя фотосессия</b></div>
     <div class="wk"><span>14-20 декабря</span><b>Анализ твоего инстаграма, конкуренты, контент-план в Notion, сценарии, обложки, 5 сайтов для насмотренности</b></div>
     <div class="wk"><span>21-25 декабря</span><b>Финальный эфир 22 декабря, остальное пока секрет</b></div>
   </div>
 </section>
 
-<section class="band efiry">
-  <h2>Когда эфиры</h2>
-  <div id="ef"></div>
-  <p class="note">В 20:00 по Москве, 12:00 в Нью-Йорке и Майами.</p>
-  <p class="santa"><b>Подарки тайного Санты</b> на каждом эфире. Получают те, кто придёт вживую.</p>
-  <p class="note">Пак хуков и структур, пак монтажа и записи эфиров получают все участники.</p>
+<section class="efiry" id="efiry">
+  <div class="gv">со мной вживую</div>
+  <h2 data-t="ef-h">3 живых эфира</h2>
+  <p class="lead" data-t="ef-lead" hidden></p>
+  <ul class="chips">
+    <li>Минимум 2 часа</li>
+    <li>С записью</li>
+    <li>Живые ответы Юли</li>
+  </ul>
+  <div class="ecards" id="ecards"></div>
+  <p class="etime">Начало в 20:00 по Москве, 12:00 в Нью-Йорке и Майами.</p>
+  <div class="santa"><img src="img/pechat.png" alt=""><b data-t="santa-h">Подарки тайного Санты</b><p data-t="santa">На каждом эфире. Получают те, кто придёт вживую.</p></div>
+  <div class="allget"><b data-t="all-h">Получают все участники</b><ul data-t="all"><li>Пак хуков и структур</li><li>Пак монтажа</li><li>Записи эфиров</li></ul></div>
+  <div class="host"><img src="img/yulia-ava.jpg" alt="Юля Малина"><p data-t="host"><b>Юля Малина.</b> Живу в США, учу экспертов работать с нейросетями. В адвенте покажу то, чем пользуюсь сама каждый день.</p></div>
 </section>
 
 <section class="band price" id="vhod">
   <div class="gv">вход</div>
-  <div class="big">2 027 ₽ <small>/ 27 $</small></div>
-  <p class="then">до 16 декабря включительно<br>потом 2 990 ₽ / 33 $</p>
-  <div class="gift">Подарков внутри на 20 000 ₽</div>
+  <div class="big" id="bigPrice">2 027 ₽ <small>/ 27 $</small></div>
+  <div class="timer" id="timer" role="timer" aria-live="off">
+    <p class="lbl">До повышения цены</p>
+    <div class="cells">
+      <div class="cell"><b id="tD">00</b><span id="tDl">дней</span></div>
+      <div class="cell"><b id="tH">00</b><span id="tHl">часов</span></div>
+      <div class="cell"><b id="tM">00</b><span id="tMl">минут</span></div>
+      <div class="cell"><b id="tS">00</b><span id="tSl">секунд</span></div>
+    </div>
+  </div>
+  <p class="then" id="then">потом 2 990 ₽ / 33 $</p>
+  <div class="gift" data-t="gift">Подарков внутри на 20 000 ₽</div>
   <a class="btn js-bot" href="https://t.me/ai_advent_yulia_bot?start=site">Войти в клуб</a>
-  <p class="small">Нужен только телефон, ChatGPT заведёшь в первом окне. В России сайт и приложение ChatGPT недоступны. Как участницы заходят, подскажем в чате клуба. После оплаты бот откроет тебе календарь в телеграме.</p>
-</section>
-<div class="line"></div>
-
-<section class="band">
-  <div class="yu"><img src="img/yulia-ava.jpg" alt="Юля Малина"><p><b>Юля Малина.</b> Живу в США, учу экспертов работать с нейросетями. В адвенте покажу то, чем пользуюсь сама каждый день.</p></div>
+  <div class="need">
+    <b>Что понадобится</b>
+    <ul data-t="need">
+      <li>Телефон.</li>
+      <li>ChatGPT: заведёшь в первом окне.</li>
+      <li>В России сайт и приложение ChatGPT недоступны. Как участницы заходят, подскажем в чате клуба.</li>
+      <li>После оплаты бот откроет тебе календарь в телеграме.</li>
+    </ul>
+  </div>
 </section>
 
 <footer>Школа «ИИнсайдеры» · вопросы пиши в <a class="js-bot-plain" href="https://t.me/ai_advent_yulia_bot">бот</a></footer>
@@ -189,7 +251,7 @@ footer a{color:var(--lak)}
 
 <nav class="bar" id="bar" aria-label="Вход">
   <div class="in">
-    <div class="p">2 027 ₽ / 27 $<small>по 16 декабря</small></div>
+    <div class="p"><span id="barPrice">2 027 ₽ / 27 $</span><small id="barT">до повышения цены</small></div>
     <a class="btn js-bot" href="https://t.me/ai_advent_yulia_bot?start=site">Войти в клуб</a>
   </div>
 </nav>
@@ -205,15 +267,22 @@ footer a{color:var(--lak)}
 
 <script>
 {
-/* Адрес бота: поменять здесь одно слово, если бот сменится (например, на aiadvent2026_bot) */
+/* Адрес бота: поменять здесь одно слово, если бот сменится */
 const BOT='ai_advent_yulia_bot';
 const START='site';
+/* Видео в шаре: положить файл в img/ и вписать имя, например 'img/shar.mp4'. Пусто = только снег. */
+const VIDEO='';
+/* Повышение цены: 17 декабря 00:00 по Москве = 16 декабря 21:00 по UTC */
+const DEADLINE=Date.UTC(2026,11,16,21,0,0);
+/* Предсказания шара: пусто = после тряски только снег, без свитка */
+const F=[];
+
 const link='https://t.me/'+BOT+'?start='+START;
 document.querySelectorAll('.js-bot').forEach(a=>a.href=link);
 document.querySelectorAll('.js-bot-plain').forEach(a=>a.href='https://t.me/'+BOT);
-
 const $=id=>document.getElementById(id);
 const DOW=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+
 /* окна: [заголовок, что внутри, тип] тип: e = эфир, s = секрет */
 const W={
  7:["С чего начать","Гайд по регистрации в ChatGPT и чек-лист, чтобы проверить, что всё работает."],
@@ -221,61 +290,104 @@ const W={
  9:["Копирайтер твоим голосом","Нейросеть пишет тексты так, как говоришь ты."],
  10:["Жёсткий критик","Нейросеть честно разбирает твой текст или идею и говорит, что поправить."],
  11:["Пока секрет","",'s'],
- 12:["Эфир: возможности AI","Личные ассистенты и что нейросети умеют уже сейчас. Подарки тайного Санты тем, кто придёт вживую.",'e'],
+ 12:["Эфир: возможности AI","Личные ассистенты и что нейросети умеют уже сейчас.",'e'],
  13:["Новогодняя фотосессия","Промпт для праздничных фото с тобой."],
  14:["Анализ твоего инстаграма","Что заходит твоей аудитории и почему."],
  15:["Конкуренты","Что делают в твоей нише и где твоё место."],
  16:["Контент-план в Notion","План публикаций, который не нужно держать в голове."],
- 17:["Эфир: система контента","Как наладить контент, чтобы он выходил без мук. Подарки тайного Санты тем, кто придёт вживую.",'e'],
+ 17:["Эфир: система контента","Как наладить контент, чтобы он выходил без мук.",'e'],
  18:["Сценарии, обложки, насмотренность","Что именно в какой день, узнаешь, когда окно откроется."],19:["Сценарии, обложки, насмотренность","Что именно в какой день, узнаешь, когда окно откроется."],20:["Сценарии, обложки, насмотренность","Что именно в какой день, узнаешь, когда окно откроется."],21:["Пока секрет","",'s'],
- 22:["Эфир: финал","Карусели, монтаж и контент под ключ. Подарки тайного Санты тем, кто придёт вживую.",'e'],
+ 22:["Эфир: финал","Карусели, монтаж и контент под ключ.",'e'],
  23:["Пока секрет","",'s'],24:["Пока секрет","",'s'],25:["Пока секрет","",'s']
+};
+/* карточки эфиров (описания заменит текст стратега) */
+const EF={
+ 12:{t:"Возможности AI",p:"Личные ассистенты и что нейросети умеют уже сейчас."},
+ 17:{t:"Система контента",p:"Как наладить контент, чтобы он выходил без мук."},
+ 22:{t:"Финал",p:"Карусели, монтаж и контент под ключ."}
 };
 const PL={7:[10,62],8:[24.2,62.5],9:[34.7,62.5],10:[66.2,62.5],11:[74,62.5],12:[9.5,47],13:[92,47],14:[25.8,46],15:[37,46],16:[66.2,46],17:[51.7,46.5],18:[76.2,46],19:[37.5,31],20:[55,31.5],21:[72,32.5],22:[88.3,63],23:[50.3,63.5],24:[43.7,71.5],25:[22.5,35]};
 
-/* какой сегодня день по Москве и открыто ли окно (14:00 Мск = 11:00 UTC) */
-const now=new Date();
-const msk=new Date(now.getTime()+3*3600e3);
+/* день по Москве и открыто ли окно (14:00 Мск = 11:00 UTC) */
+const msk=new Date(Date.now()+3*3600e3);
 const mDay=msk.getUTCMonth()===11&&msk.getUTCFullYear()===2026?msk.getUTCDate():(msk<new Date(Date.UTC(2026,11,7))?0:99);
 const isOpen=d=>d<mDay||(d===mDay&&msk.getUTCHours()>=14);
 const today=Math.min(Math.max(mDay,7),25);
 
-const dom=$('dom');
-dom.insertAdjacentHTML('beforeend',Object.entries(PL).map(([d,[x,y]])=>{d=+d;const t=W[d][2];
+const domPic=$('domPic');
+domPic.insertAdjacentHTML('beforeend',Object.entries(PL).map(([d,[x,y]])=>{d=+d;const t=W[d][2];
  return `<button type="button" class="pl${d===today?' today':''}${t==='e'?' ef':''}" style="left:${x}%;top:${y}%" data-d="${d}" aria-label="Окно ${d} декабря">${d}</button>`}).join(''));
+$('ecards').innerHTML=Object.entries(EF).map(([d,e])=>{const wd=DOW[new Date(Date.UTC(2026,11,+d)).getUTCDay()];
+ return `<article class="ec"><div class="d"><b>${d}</b><span>декабря</span><em>${wd}</em></div><h3>${e.t}</h3><p>${e.p}</p></article>`}).join('');
 
-const E=[12,17,22];
-$('ef').innerHTML=E.map(d=>{const dt=new Date(Date.UTC(2026,11,d));return `<div class="e"><div class="d">${d}<small>${DOW[dt.getUTCDay()]}</small></div><b>${W[d][0].replace('Эфир: ','').replace(/^./,c=>c.toUpperCase())}</b><div>${W[d][1].split('. Подарки')[0]}.</div></div>`}).join('');
-
+/* светлый свиток */
 const sheet=$('sheet'),veil=$('veil');
 const open=(html,btns)=>{$('sbody').innerHTML=html;$('sr').innerHTML=btns;sheet.classList.remove('open');void sheet.offsetWidth;sheet.classList.add('open');veil.classList.add('on');const sc=sheet.querySelector('.scroll');sc.style.animation='';sc.style.clipPath='';setTimeout(()=>{sc.style.animation='none';sc.style.clipPath='none'},900);
  const c=$('sclose');if(c)c.onclick=close;const g=$('sgo');if(g)g.onclick=close;const a=$('sagain');if(a)a.onclick=shake};
 const close=()=>{sheet.classList.remove('open');veil.classList.remove('on')};
 veil.onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-
 const go=`<a href="${link}" id="sgo">Войти в клуб</a>`;
-dom.addEventListener('click',e=>{const b=e.target.closest('.pl');if(!b)return;const d=+b.dataset.d,[t,s,k]=W[d];
+domPic.addEventListener('click',e=>{const b=e.target.closest('.pl');if(!b)return;const d=+b.dataset.d,[t,s,k]=W[d];
  const wd=DOW[new Date(Date.UTC(2026,11,d)).getUTCDay()];
  const when=k==='e'?`${d} декабря, ${wd}, 20:00 по Москве`:(isOpen(d)?'Окно уже открыто':`Откроется ${d} декабря в 14:00 по Москве`);
  open(`<div class="meta">${k==='e'?'Живой эфир':'Окно '+d}</div><h3 id="st">${t}</h3>${s?`<p>${s}</p>`:'<p>Узнаешь в этот день.</p>'}<p class="when">${when}</p>`,
   go+`<button type="button" id="sclose">Закрыть</button>`)});
 
-/* встряхни шар: предсказание из окон адвента */
-const F=["Тексты, в которых слышно тебя","Ты узнаешь, что на самом деле заходит в твоём инстаграме","План публикаций, который не нужно держать в голове","Новогодние фото с тобой без фотографа","Нейросеть честно скажет, что поправить в твоей идее","Ты увидишь, что делают в твоей нише, и найдёшь своё место"];
-const shar=$('shar');let last=-1,busy=false;
-const shake=()=>{if(busy)return;busy=true;close();shar.classList.add('shaking');if(navigator.vibrate)navigator.vibrate([40,60,40]);
- let i;do{i=Math.floor(Math.random()*F.length)}while(i===last);last=i;
- setTimeout(()=>{shar.classList.remove('shaking');busy=false;
-  open(`<div class="meta">Предсказание на 2027</div><h3 id="st">${F[i]}</h3><p>Такое дело ждёт тебя в одном из окон.</p>`,
-   go+`<button type="button" id="sagain">Ещё раз</button>`)},1500)};
+/* тихий снег над шаром (как в 6.12) */
+const hero=$('hero'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fit=()=>document.documentElement.style.setProperty('--bar',$('bar').offsetHeight+'px');fit();addEventListener('resize',fit);
+const c=$('sn'),x=c.getContext('2d');let fl=[],w=0,h=0;
+const size=()=>{const r=c.getBoundingClientRect(),k=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;c.width=w*k;c.height=h*k;x.setTransform(k,0,0,k,0,0)};
+new ResizeObserver(size).observe(c);size();
+for(let i=0;i<60;i++)fl.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+.6,s:Math.random()*.5+.25,d:Math.random()*6});
+const tick=t=>{x.clearRect(0,0,w,h);x.fillStyle='rgba(255,250,240,.75)';for(const f of fl){f.y+=f.s;f.x+=Math.sin(t/1600+f.d)*.25;if(f.y>h){f.y=-4;f.x=Math.random()*w}x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}if(!still)requestAnimationFrame(tick)};
+requestAnimationFrame(tick);
+
+/* метель внутри стекла при тряске: шар на картинке 900x1600, центр (450,1050), радиус стекла ~335 */
+const gc=$('globe'),g=gc.getContext('2d'),vid=$('vid');
+let G={x:0,y:0,r:0},gf=[],raf=0,until=0;
+const geo=()=>{const W2=hero.clientWidth,H2=hero.clientHeight,k=Math.min(devicePixelRatio||1,2);gc.width=W2*k;gc.height=H2*k;g.setTransform(k,0,0,k,0,0);
+ const s=Math.max(W2/900,H2/1600),ox=(W2-900*s)*.5,oy=(H2-1600*s)*.85;G={x:ox+450*s,y:oy+1050*s,r:335*s}};
+geo();addEventListener('resize',geo);
+const burst=()=>{gf=[];const n=still?40:160;
+ for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,d=Math.sqrt(Math.random())*G.r*.9;
+  gf.push({x:G.x+Math.cos(a)*d,y:G.y+Math.sin(a)*d,vx:(Math.random()-.5)*G.r*.035,vy:-Math.random()*G.r*.03,r:1.2+Math.random()*2.6,o:.6+Math.random()*.4,ph:Math.random()*6.28})}};
+const gtick=()=>{g.clearRect(0,0,gc.width,gc.height);const left=until-performance.now();
+ g.save();g.beginPath();g.arc(G.x,G.y,G.r,0,Math.PI*2);g.clip();
+ const floor=G.y+G.r*.62,fade=Math.min(1,Math.max(0,left/1200));
+ for(const f of gf){f.vx*=.97;f.vy=f.vy*.97+G.r*.00055;if(f.vy>G.r*.0035)f.vy=G.r*.0035;
+  f.ph+=.04;f.x+=f.vx+Math.sin(f.ph)*.25;f.y+=f.vy;if(f.y>floor){f.y=floor;f.vx=0;f.vy=0}
+  const dx=f.x-G.x,dy=f.y-G.y,dd=Math.hypot(dx,dy);if(dd>G.r*.97){f.x=G.x+dx/dd*G.r*.97;f.y=G.y+dy/dd*G.r*.97;f.vx*=-.4}
+  g.globalAlpha=f.o*fade;g.fillStyle='#fff';g.beginPath();g.arc(f.x,f.y,f.r,0,Math.PI*2);g.fill()}
+ g.restore();
+ if(left>0)raf=requestAnimationFrame(gtick);else{g.clearRect(0,0,gc.width,gc.height);raf=0}};
+const snowGlobe=ms=>{geo();burst();until=performance.now()+ms;if(!raf)raf=requestAnimationFrame(gtick)};
+
+/* встряхни шар: тряска, метель в шаре (и видео, если есть), потом предсказание, если тексты есть */
+let last=-1,busy=false;
+const predict=()=>{if(!F.length)return;let i;do{i=Math.floor(Math.random()*F.length)}while(F.length>1&&i===last);last=i;
+ open(`<div class="meta">Предсказание на 2027</div><h3 id="st">${F[i]}</h3>`,go+`<button type="button" id="sagain">Ещё раз</button>`)};
+const shake=()=>{if(busy)return;busy=true;close();hero.classList.add('shaking');if(navigator.vibrate)navigator.vibrate([40,60,40]);
+ setTimeout(()=>hero.classList.remove('shaking'),950);
+ if(VIDEO){if(!vid.getAttribute('src'))vid.src=VIDEO;vid.currentTime=0;hero.classList.add('vid');snowGlobe(6500);
+  let done=false;const end=()=>{if(done)return;done=true;hero.classList.remove('vid');busy=false;predict()};
+  vid.onended=end;vid.play().catch(end);setTimeout(end,15000)}
+ else{snowGlobe(5200);setTimeout(()=>{busy=false;predict()},2800)}};
 const listen=()=>{let lt=0;addEventListener('devicemotion',e=>{const a=e.accelerationIncludingGravity;if(!a)return;const m=Math.abs(a.x||0)+Math.abs(a.y||0)+Math.abs(a.z||0);const n=Date.now();if(m>34&&n-lt>2500){lt=n;shake()}})};
 let asked=false;
 $('shk').addEventListener('click',()=>{if(!asked&&window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==='function'){asked=true;DeviceMotionEvent.requestPermission().then(r=>{if(r==='granted')listen()}).catch(()=>{})}shake()});
 if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission!=='function')listen();
 
-/* нижняя плашка появляется, когда первая кнопка ушла с экрана */
-const bar=$('bar');
-new IntersectionObserver(([en])=>bar.classList.toggle('on',!en.isIntersecting&&en.boundingClientRect.top<0)).observe(document.querySelector('.cta'));
+/* новогодний таймер до повышения цены */
+const pl=(n,a,b,c)=>{n=Math.abs(n)%100;const n1=n%10;return n>10&&n<20?c:n1>1&&n1<5?b:n1===1?a:c};
+const z=n=>String(n).padStart(2,'0');
+const tickT=()=>{let s=Math.floor((DEADLINE-Date.now())/1000);
+ if(s<=0){$('timer').hidden=true;$('then').hidden=true;$('bigPrice').innerHTML='2 990 ₽ <small>/ 33 $</small>';$('barPrice').textContent='2 990 ₽ / 33 $';$('barT').hidden=true;return false}
+ const d=Math.floor(s/86400);s%=86400;const hh=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
+ $('tD').textContent=z(d);$('tH').textContent=z(hh);$('tM').textContent=z(m);$('tS').textContent=z(s);
+ $('tDl').textContent=pl(d,'день','дня','дней');$('tHl').textContent=pl(hh,'час','часа','часов');$('tMl').textContent=pl(m,'минута','минуты','минут');$('tSl').textContent=pl(s,'секунда','секунды','секунд');
+ $('barT').textContent=`до повышения ${d} ${pl(d,'день','дня','дней')} ${z(hh)}:${z(m)}:${z(s)}`;return true};
+if(tickT()){const ti=setInterval(()=>{if(!tickT())clearInterval(ti)},1000)}
 }
 </script>
 </body>
