@@ -107,7 +107,7 @@ footer a{color:var(--lak)}
 .scroll::before,.scroll::after{content:"";position:absolute;left:-6px;right:-6px;height:16px;border-radius:9px;background:linear-gradient(#e2c891,#b88d45 60%,#d9bd84)}
 .scroll::before{top:-8px}
 .scroll::after{bottom:-8px}
-.sheet.open .scroll{animation:unroll .55s .05s ease-out both}
+.sheet.open .scroll{animation:unroll .55s .05s ease-out backwards}
 @keyframes unroll{from{clip-path:inset(-60px -12px 100% -12px)}to{clip-path:inset(-60px -12px -20px -12px)}}
 .seal{position:absolute;left:50%;top:-34px;width:72px;height:72px;transform:translateX(-50%);filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
 .meta{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--lak)}
@@ -248,7 +248,7 @@ const E=[12,17,22];
 $('ef').innerHTML=E.map(d=>{const dt=new Date(Date.UTC(2026,11,d));return `<div class="e"><div class="d">${d}<small>${DOW[dt.getUTCDay()]}</small></div><b>${W[d][0].replace('Эфир: ','').replace(/^./,c=>c.toUpperCase())}</b><div>${W[d][1].split('. Подарки')[0]}.</div></div>`}).join('');
 
 const sheet=$('sheet'),veil=$('veil');
-const open=(html,btns)=>{$('sbody').innerHTML=html;$('sr').innerHTML=btns;sheet.classList.remove('open');void sheet.offsetWidth;sheet.classList.add('open');veil.classList.add('on');
+const open=(html,btns)=>{$('sbody').innerHTML=html;$('sr').innerHTML=btns;sheet.classList.remove('open');void sheet.offsetWidth;sheet.classList.add('open');veil.classList.add('on');const sc=sheet.querySelector('.scroll');sc.style.animation='';sc.style.clipPath='';setTimeout(()=>{sc.style.animation='none';sc.style.clipPath='none'},900);
  const c=$('sclose');if(c)c.onclick=close;const g=$('sgo');if(g)g.onclick=close;const a=$('sagain');if(a)a.onclick=shake};
 const close=()=>{sheet.classList.remove('open');veil.classList.remove('on')};
 veil.onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close()});
