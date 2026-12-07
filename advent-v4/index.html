@@ -78,12 +78,6 @@ h2{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase
 .ec .fl{font-size:22px;margin:0 0 2px;color:var(--zol2);line-height:1}
 .ec h3{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase;font-size:22px;line-height:1;margin:0 0 6px}
 .ec .s{margin:0;font-size:15px;line-height:1.4;color:#efe4cf}
-.ec details{grid-column:1/-1;margin-top:12px;border-top:1px solid rgba(201,161,90,.35);padding-top:10px}
-.ec summary{cursor:pointer;list-style:none;font-size:14px;font-weight:700;color:var(--zol2);min-height:32px;display:flex;align-items:center;gap:6px}
-.ec summary::-webkit-details-marker{display:none}
-.ec summary::after{content:"›";transform:rotate(90deg);transition:transform .2s}
-.ec details[open] summary::after{transform:rotate(-90deg)}
-.ec details p{margin:8px 0 0;font-size:15px;line-height:1.5;color:#efe4cf}
 .yu2{margin:40px auto 0}
 .yu2 img{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:50% 40%;border:2px solid var(--zol);margin:0 auto}
 .yu2 .gv{font-size:32px;margin:12px 0 4px}
@@ -187,7 +181,7 @@ footer a{color:var(--zol2)}
   <div class="h-top">
     <p class="kick gv">Юля Малина · закрытый клуб декабря</p>
     <h1>AI-адвент</h1>
-    <p class="sub" id="sub"><span>Каждый день новый подарок,</span><span>чтобы рутину взяла нейросеть</span></p>
+    <p class="sub" id="sub"><span>Каждый день подарок от AI-печеньки,</span><span>чтобы рутину взяла нейросеть</span></p>
   </div>
   <div class="h-mid">
     <div class="shar" id="shar">
@@ -282,8 +276,8 @@ footer a{color:var(--zol2)}
       <li>3 живых эфира со мной</li>
       <li>Уютный чат клуба с поддержкой</li>
       <li>Записи всех эфиров</li>
-      <li>Каждый день новый подарок от нашей печеньки</li>
-      <li>Бонусы и тайные бонусы</li>
+      <li>Каждый день новый подарок от AI-печеньки</li>
+      <li>Подарки тайного Санты на эфирах и сюрпризы клуба</li>
     </ul>
     <p class="worth">Всё это стоимостью минимум<b>20 000 ₽</b></p>
     <div class="seal"><img src="img/pechat.png" alt=""></div>
@@ -337,9 +331,9 @@ const F=[
  ['Твой первый помощник появится раньше, чем уберёшь ёлку. Собираем его в субботу, 12 декабря.',12]
 ];
 const EF=[
- {d:12,w:'Сб',s:'С чего начать, если открываешь их впервые.',t:'Нейросети: с чего начать и что отдать им первым',p:['С чего начать, если открываешь их впервые. Личные ассистенты: что они умеют и какие задачи отдать им первыми.','Собираем твоего ИИ-помощника: готовит ответы клиентам, разбирает дела, напоминает о важном, работает 24/7 с твоего телефона.','И покажу, что можно собрать под любую задачу: стилиста, сайт про стиль, питание или дисциплину, дашборд целей, CRM, свою платформу.']},
- {d:17,w:'Чт',s:'Раскрываю контент-машину от идеи до выложенного ролика.',fl:'флагманский эфир',t:'Моя AI-система изнутри',p:['Раскрываю контент-машину от идеи до выложенного ролика. Внутри команда ИИ-агентов: главный агент раздаёт задачи, остальные ведут воронки, контент, выкладку и монтаж.','На примере контента разберём, как собрать свои ИИ-решения.','В подарок моя база того, что залетает: хуки, рабочие конструкции, во сколько выкладывать, что лучше не выкладывать и работают ли хэштеги.']},
- {d:22,w:'Вт',s:'Как набрать насмотренность, собирать карусели и монтировать ролики.',t:'Финал: всё для твоего контента',p:['Как набрать насмотренность, собирать карусели и монтировать ролики. Копирайтинг и картинки, как анализировать свой инстаграм.','Искусство общения с нейросетью: как ставить задачу, чтобы она поняла тебя с первого раза.','И подарок для монтажа. Что это, расскажу ближе к эфиру.']}
+ {d:12,w:'Сб',t:'Твой первый ИИ-помощник',s:'Что отдать нейросети первым и что собрать под любую задачу'},
+ {d:17,w:'Чт',fl:'флагманский эфир',t:'Моя AI-система контента',s:'ИИ-агенты ведут всё от идеи до ролика. Плюс база того, что залетает'},
+ {d:22,w:'Вт',t:'Финал: карусели и ролики',s:'Насмотренность и тексты с картинками. А для монтажа у меня сюрприз'}
 ];
 const SURPRISE='Ты приятно удивишься. Весь 2027 год тебя будет поддерживать твоя ИИ-команда, и она уже ждёт тебя.';
 /* календарь: день: [название, текст] ; s = сюрприз, e = эфир */
@@ -349,17 +343,17 @@ const CAL={
  9:['Тексты твоим голосом','Помощник читает твои посты и пишет так, как пишешь ты.'],
  10:['Строгий редактор','Находит, где текст звучит как робот, где вода и где ошибки.'],
  11:['s'],
- 12:['Эфир в 20:00 по Москве','С чего начать с нейросетями и твой ИИ-помощник. Кто придёт вживую, получит подарок от тайного Санты.','e'],
+ 12:['Эфир в 20:00 по Москве','Твой первый ИИ-помощник. Кто придёт вживую, получит подарок от тайного Санты.','e'],
  13:['Новогодняя фотосессия','Один запрос, и у тебя праздничные фото в одном стиле.'],
  14:['Анализ своего инстаграма','Нейросеть показывает, что у тебя заходит и что можно убрать.'],
  15:['Подсмотреть у конкурентов','Смотришь, что работает у других, и забираешь себе лучшее.'],
  16:['Контент-план','Нейросеть раскладывает идеи по дням, и ты знаешь, что выкладывать.'],
- 17:['Эфир в 20:00 по Москве','Моя AI-система изнутри: контент-машина от идеи до выложенного ролика. В подарок база того, что залетает.','e'],
+ 17:['Эфир в 20:00 по Москве','Моя AI-система контента: ИИ-агенты ведут всё от идеи до ролика. Плюс база того, что залетает.','e'],
  18:['Сценарии роликов','Нейросеть пишет сценарий по твоей теме и твоим голосом.'],
  19:['Обложка в твоём стиле','Обложки, по которым тебя узнают в ленте.'],
  20:['5 сайтов, где искать идеи','Места для насмотренности, о которых мало кто знает.'],
  21:['s'],
- 22:['Эфир в 20:00 по Москве','Финал: карусели, ролики и подарок для монтажа. Кто придёт вживую, получит ещё и подарок от тайного Санты.','e'],
+ 22:['Эфир в 20:00 по Москве','Финал: карусели и ролики. А для монтажа у меня сюрприз. Кто придёт вживую, получит ещё и подарок от тайного Санты.','e'],
  23:['s'],24:['s'],25:['s']
 };
 const whyLine=d=>d<=12?'Первый эфир уже в субботу. Каждому, кто придёт вживую, подарок от тайного Санты.':d<=17?'Следующий эфир уже в четверг. Каждому, кто придёт вживую, подарок от тайного Санты.':d<=22?'Финальный эфир во вторник. Каждому, кто придёт вживую, подарок от тайного Санты.':'Записи всех эфиров уже внутри.';
@@ -391,7 +385,7 @@ fitSub();addEventListener('resize',fitSub);
 
 /* эфиры */
 const past=d=>day>d||(day===d&&hour>=23);
-$('ecards').innerHTML=EF.map(e=>`<article class="ec${past(e.d)?' past':''}"><div class="d"><b>${e.d}</b><span>${e.w} · дек</span><em>Запись внутри</em></div><div>${e.fl?`<p class="gv fl">${e.fl}</p>`:''}<h3>${e.t}</h3><p class="s">${e.s}</p></div><details><summary>Подробнее</summary>${e.p.map(x=>`<p>${x}</p>`).join('')}</details></article>`).join('');
+$('ecards').innerHTML=EF.map(e=>`<article class="ec${past(e.d)?' past':''}"><div class="d"><b>${e.d}</b><span>${e.w} · дек</span><em>Запись внутри</em></div><div>${e.fl?`<p class="gv fl">${e.fl}</p>`:''}<h3>${e.t}</h3><p class="s">${e.s}</p></div></article>`).join('');
 if(day>=23)$('live2').hidden=true;
 $('why').textContent=whyLine(day);
 
@@ -427,10 +421,7 @@ document.addEventListener('click',e=>{if(pred.classList.contains('on')&&!pred.co
 const shake=()=>{if(busy)return;busy=true;hidePred();shar.classList.add('shaking');if(navigator.vibrate)navigator.vibrate([40,60,40]);
  setTimeout(()=>shar.classList.remove('shaking'),950);snowGlobe(5600);
  setTimeout(()=>{busy=false;if(FF.length){$('predT').textContent=FF[idx%FF.length];idx++;pred.classList.add('on')}},1300)};
-const listen=()=>{let lt=0;addEventListener('devicemotion',e=>{const a=e.accelerationIncludingGravity;if(!a)return;const m=Math.abs(a.x||0)+Math.abs(a.y||0)+Math.abs(a.z||0);const n=Date.now();if(m>34&&n-lt>2500){lt=n;shake()}})};
-let asked=false;
-$('shk').addEventListener('click',()=>{if(!asked&&window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==='function'){asked=true;DeviceMotionEvent.requestPermission().then(r=>{if(r==='granted')listen()}).catch(()=>{})}shake()});
-if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission!=='function')listen();
+$('shk').addEventListener('click',shake);
 
 /* календарь 7–25 */
 const grid=$('grid');
