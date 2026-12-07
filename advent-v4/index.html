@@ -173,6 +173,21 @@ h2{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase
 footer{background:var(--esp);padding:22px 24px 30px;font-size:12px;color:#e0c9a6}
 footer a{color:var(--zol2)}
 [hidden]{display:none!important}
+/* ==== ТИПОГРАФИКА: одна система на всю страницу ==== */
+h2,.who h3{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase;font-size:40px;line-height:.95;text-align:center;max-width:none}
+h2{margin:0 0 18px}.who h3{margin:64px 0 24px}
+.intro{font-size:18px;font-weight:600;line-height:1.4;text-align:center;margin:0 0 16px}
+.body,.dots li,.ec .eb li,.ec .z,.stars li{font-size:16px;font-weight:400;line-height:1.5}
+.body{margin:0 0 16px;text-align:left}
+.cap{font-size:14px;font-weight:400;line-height:1.45;text-align:center;margin:0 0 12px;color:rgba(246,239,228,.82);letter-spacing:0;text-transform:none}
+.cap.etime{color:var(--zol2)}
+.rv figcaption{font-size:14px;font-weight:400}
+.gv.acc,.ec .fl,.yu2 .gv,.who .end,.scroll .gv{font-size:30px}
+.gv.acc,.who .end{text-align:center}
+.cap.hint{margin:16px 0 14px}.cap.etime{margin-top:4px}
+.why{font-size:16px;font-weight:400}.then{font-size:14px;font-weight:400}
+.yu2{text-align:center}.yu2 img{margin:0 auto}.yu2 .body{text-align:left}
+footer{font-size:13px}
 @media(prefers-reduced-motion:reduce){.shk,.shk i,.shar.shaking img,.shar.shaking #globe,.t.today,.sheet.on .cookie img,.scroll.roll{animation:none}.pred,.sheet,.veil{transition:none}}
 @media(max-width:370px){.t{width:52px;height:60px}.t b{font-size:25px}.grid{max-width:300px}.cell b{font-size:30px}.big{font-size:56px}}
 @media(min-width:420px){.t{width:64px;height:70px}.grid{max-width:360px}}
@@ -204,7 +219,7 @@ footer a{color:var(--zol2)}
 <!-- 1 · УЗНАЁШЬ СЕБЯ -->
 <section class="blk" id="b1">
   <h2>Узнаёшь себя?</h2>
-  <p class="lead">Работаешь на себя, ведёшь блог или проект и до ночи сидишь в телефоне?</p>
+  <p class="intro">Работаешь на себя, ведёшь блог или проект и до ночи сидишь в телефоне?</p>
   <ul class="dots">
     <li>Переписки с клиентами отнимают полдня</li>
     <li>Задачи и идеи живут в голове, к вечеру половина забыта</li>
@@ -212,32 +227,31 @@ footer a{color:var(--zol2)}
     <li>Не знаешь, что снимать, и ролики снова откладываются</li>
     <li>Про нейросети слышишь каждый день, и кажется, что все уже умеют, кроме тебя</li>
   </ul>
-  <p class="gv acc">разберёмся</p>
-  <p class="lead">В клубе разберёмся, какое AI-решение ты можешь внедрить у себя уже в декабре. Подойдёт любая нейросеть, и опыт не нужен.</p>
-  <p class="mut">Хватит телефона или компьютера.</p>
+  <p class="intro">В клубе разберёмся, какое AI-решение ты можешь внедрить у себя уже в декабре. Подойдёт любая нейросеть, и опыт не нужен.</p>
+  <p class="cap">Хватит телефона или компьютера.</p>
 </section>
 
 <!-- 2 · ЭФИРЫ -->
 <section class="efiry" id="b2">
-  <p class="sol">AI-адвент это закрытый клуб в телеграме на весь декабрь.</p>
+  <p class="intro">AI-адвент это закрытый клуб в телеграме на весь декабрь.</p>
   <h2>Три живых эфира со мной</h2>
-  <p class="p">Раскрываю свою AI-систему, отвечаю на вопросы и помогаю составить план под твою задачу</p>
-  <p class="etime">Все эфиры в 20:00 по Москве, 12:00 по Майами</p>
+  <p class="intro">Раскрываю свою AI-систему, отвечаю на вопросы и помогаю составить план под твою задачу</p>
+  <p class="cap etime">Все эфиры в 20:00 по Москве, 12:00 по Майами</p>
   <div class="ecards" id="ecards"></div>
   <div class="yu2">
     <img src="img/yulia-ava.jpg" alt="Юля Малина">
     <p class="gv">разборы</p>
-    <p class="c1">На эфирах разборы, как на личной консультации</p>
-    <p class="c2" id="live2">Кто придёт вживую, может сразу получить ответ на свой вопрос и подарок от тайного Санты.</p>
-    <p class="c3">Все эфиры в записи, смотри в своём темпе.</p>
+    <p class="intro">На эфирах разборы, как на личной консультации</p>
+    <p class="body" id="live2">Кто придёт вживую, может сразу получить ответ на свой вопрос и подарок от тайного Санты.</p>
+    <p class="cap">Все эфиры в записи, смотри в своём темпе.</p>
   </div>
 </section>
 
 <!-- 3 · ЧТО ВНУТРИ + КАЛЕНДАРЬ -->
 <section class="blk" id="b3">
   <h2>Что внутри</h2>
-  <p class="p">Каждый день открывается новый подарок от нашей печеньки, пряничной ИИ-помощницы клуба. Готовые промпты и скиллы для нейросетей: копируешь, вставляешь, получаешь результат. И пошаговые инструкции из моей ежедневной работы. Вот часть:</p>
-  <ul class="dots" style="font-size:15px;font-weight:500">
+  <p class="intro">Каждый день открывается новый подарок от нашей печеньки, пряничной ИИ-помощницы клуба. Готовые промпты и скиллы для нейросетей: копируешь, вставляешь, получаешь результат. И пошаговые инструкции из моей ежедневной работы. Вот часть:</p>
+  <ul class="dots">
     <li>Нейросеть, которая знает тебя и твою работу</li>
     <li>Помощник для текстов, который учится на твоих постах</li>
     <li>Редактор, который найдёт, где текст звучит как робот</li>
@@ -246,22 +260,22 @@ footer a{color:var(--zol2)}
     <li>Контент-план, который собирает нейросеть</li>
     <li>Сценарии роликов и обложки в твоём стиле</li>
     <li>5 сайтов, где искать идеи</li>
-    <li class="bonus">Бонус: как зарегистрироваться в нейросетях из России</li>
+    <li>Бонус: как зарегистрироваться в нейросетях из России</li>
   </ul>
   <p class="gv acc">и ещё сюрпризы</p>
-  <p class="p" style="font-weight:500">И ещё десятки подарков-сюрпризов. Санта в этом году щедрый, и часть из них пока держим в секрете.</p>
+  <p class="body">И ещё десятки подарков-сюрпризов. Санта в этом году щедрый, и часть из них пока держим в секрете.</p>
   <figure class="dom"><img src="img/dom.jpg" alt="Заснеженный дом из красного кирпича, адвент-календарь клуба"></figure>
-  <p class="hint">Нажми на число, и печенька расскажет, что внутри</p>
+  <p class="cap hint">Нажми на число, и печенька расскажет, что внутри</p>
   <div class="grid" id="grid"></div>
   <p class="gv acc" style="margin-top:28px">в любой день</p>
-  <p class="cap2" style="margin-top:4px">Присоединиться можно в любой день, подарки уже ждут тебя. А в чате клуба знакомимся, общаемся и проводим разборы.</p>
+  <p class="intro" style="margin-top:4px">Присоединиться можно в любой день, подарки уже ждут тебя. А в чате клуба знакомимся, общаемся и проводим разборы.</p>
 </section>
 
 <!-- 4 · КТО ВЕДЁТ + ОТЗЫВЫ -->
 <section class="who" id="b4">
   <img class="ph" src="img/yulia-ava.jpg" alt="Юля Малина">
   <h2>Кто ведёт клуб</h2>
-  <p class="p">Юля Малина. Живу в США и обучаю работе с нейросетями. Мой блог и бизнес ведёт команда ИИ-агентов. Мои программы прошли больше 700 человек.</p>
+  <p class="body">Юля Малина. Живу в США и обучаю работе с нейросетями. Мой блог и бизнес ведёт команда ИИ-агентов. Мои программы прошли больше 700 человек.</p>
   <h3>Они уже отдали рутину нейросети</h3>
   <div class="rvs" id="rvs">
     <figure class="rv"><img src="img/otz-1.jpg" alt="Отзыв Натальи"><figcaption>Наталья: документы для клиентов за несколько минут</figcaption></figure>
