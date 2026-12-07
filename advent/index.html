@@ -315,7 +315,7 @@ h1.one{font-size:min(21vw,104px);line-height:.9}
 {
 /* Адрес бота: поменять здесь одно слово, если бот сменится */
 const BOT='ainsiders_club_bot';
-const START='site';
+const START=('site_'+(new URLSearchParams(location.search).get('utm_source')||'')).replace(/[^A-Za-z0-9_]/g,'').replace(/_$/,'').slice(0,60);
 /* Видео в шаре: положить файл в img/ и вписать имя, например 'img/shar.mp4'. Пусто = только снег. */
 const VIDEO='';
 /* Повышение цены: 17 декабря 00:00 по Москве = 16 декабря 21:00 по UTC */
