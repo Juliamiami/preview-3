@@ -42,7 +42,7 @@ h1{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase
 @keyframes jolt{25%{transform:translate(-6px,2px) rotate(-1.2deg) scale(1.03)}75%{transform:translate(6px,-2px) rotate(1.2deg) scale(1.03)}}
 #globe{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .shk{position:absolute;left:50%;top:70%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid rgba(201,161,90,.8);background:rgba(40,8,14,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--sl);font:600 17px/1 "Montserrat",sans-serif;white-space:nowrap;cursor:pointer;animation:nudge 3.2s ease-in-out infinite;z-index:3}
-.shk i{width:10px;height:10px;border-radius:50%;background:var(--zol);animation:ping 1.6s infinite}
+.shk i{width:10px;height:10px;border-radius:50%;background:var(--zol)}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(201,161,90,.7)}70%{box-shadow:0 0 0 10px rgba(201,161,90,0)}}
 @keyframes nudge{0%,86%,100%{transform:translateX(-50%) rotate(0)}89%{transform:translateX(-50%) rotate(-4deg)}93%{transform:translateX(-50%) rotate(4deg)}}
 .h-bot{position:relative;z-index:2;padding:6px 24px calc(20px + env(safe-area-inset-bottom,0px))}
@@ -92,8 +92,8 @@ h2{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase
 .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto;max-width:330px}
 .t{position:relative;width:58px;height:64px;border-radius:14px;border:1.5px solid transparent;background:var(--barhat);color:var(--sl);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;gap:1px}
 .t b{font-family:"Druk",Impact,sans-serif;font-weight:500;font-size:28px;line-height:.9}
-.t span{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
-.t small{font-size:9px;font-weight:700;color:var(--zol2);line-height:1}
+.t span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+.t small{font-size:11px;letter-spacing:-.01em;font-weight:700;color:var(--zol2);line-height:1}
 .t.fut::after{content:"";position:absolute;right:5px;top:5px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#b23a46,#6b0f1b)}
 .t.open{background:var(--lak);border-color:var(--zol)}
 .t.ef{background:var(--hvoya)}
@@ -156,7 +156,7 @@ h2{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase
 .cells{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 auto}
 .cell{background:var(--barhat);border-radius:10px;padding:8px 2px 6px;color:var(--sl)}
 .cell b{display:block;font-family:"Druk",Impact,sans-serif;font-weight:500;font-size:36px;line-height:1;font-variant-numeric:tabular-nums}
-.cell span{display:block;font-size:10px;font-weight:700;color:var(--zol2);margin-top:2px}
+.cell span{display:block;font-size:11px;font-weight:700;color:var(--zol2);margin-top:2px}
 .then{margin:12px 0 0;font-size:15px;font-weight:500;color:rgba(94,14,25,.7)}
 .why{margin:16px auto 20px;max-width:290px;font-size:15px}
 .scroll .btn{max-width:294px;background:var(--lak);color:var(--sl)}
