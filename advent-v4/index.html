@@ -70,15 +70,19 @@ h2{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase
 .sol{font-size:20px;font-weight:600;line-height:1.35;margin:0 auto 28px;max-width:320px}
 .etime{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--zol);margin:0 auto 8px;max-width:300px}
 .ecards{display:grid;gap:12px;margin:28px 0 0;text-align:left}
-.ec{display:grid;grid-template-columns:72px 1fr;gap:0 14px;align-items:center;padding:16px;border-radius:16px;background:linear-gradient(160deg,#2a4f3b,#1a3326);border:1px solid rgba(201,161,90,.7)}
-.ec .d{text-align:center;border-right:1px solid rgba(201,161,90,.45);padding-right:12px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
-.ec .d b{display:block;font-family:"Druk",Impact,sans-serif;font-weight:500;font-size:48px;line-height:.85;color:var(--zol)}
-.ec .d span{display:block;font-size:12px;font-weight:700;text-transform:uppercase;margin-top:6px;letter-spacing:.04em}
+.ec{display:grid;grid-template-columns:56px 1fr;gap:0 14px;align-items:start;padding:16px 16px 16px 10px;border-radius:16px;background:linear-gradient(160deg,#2a4f3b,#1a3326);border:1px solid rgba(201,161,90,.7)}
+.ec .d{text-align:center;border-right:1px solid rgba(201,161,90,.45);padding:4px 10px 0 0;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-start}
+.ec .d b{display:block;font-family:"Druk",Impact,sans-serif;font-weight:500;font-size:44px;line-height:.85;color:var(--zol)}
+.ec .d span{display:block;font-size:11px;font-weight:700;text-transform:uppercase;margin-top:6px;letter-spacing:.02em;white-space:nowrap}
 .ec .d em{display:none;font-style:normal;margin-top:8px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--zol2);border:1px solid var(--zol);border-radius:6px;padding:3px 4px;line-height:1.2}
 .ec.past .d b{opacity:.45}.ec.past .d em{display:block}
 .ec .fl{font-size:22px;margin:0 0 2px;color:var(--zol2);line-height:1}
 .ec h3{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase;font-size:22px;line-height:1;margin:0 0 6px}
-.ec .s{margin:0;font-size:15px;line-height:1.4;color:#efe4cf}
+.ec .eb{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ec .eb li{position:relative;padding-left:16px;font-size:14.5px;line-height:1.4;color:#efe4cf}
+.ec .eb li::before{content:"✦";position:absolute;left:0;top:1px;font-size:10px;color:var(--zol)}
+.ec .z{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:rgba(201,161,90,.16);border:1px solid rgba(201,161,90,.45);font-size:14.5px;line-height:1.4;color:var(--sl)}
+.ec .z b{color:var(--zol2);font-weight:700}
 .yu2{margin:40px auto 0}
 .yu2 img{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:50% 40%;border:2px solid var(--zol);margin:0 auto}
 .yu2 .gv{font-size:32px;margin:12px 0 4px}
@@ -332,9 +336,9 @@ const F=[
  ['Твой первый помощник появится раньше, чем уберёшь ёлку. Собираем его в субботу, 12 декабря.',12]
 ];
 const EF=[
- {d:12,w:'Сб',t:'Твой первый ИИ-помощник',s:'Что отдать нейросети первым и что собрать под любую задачу'},
- {d:17,w:'Чт',fl:'флагманский эфир',t:'Моя AI-система контента',s:'ИИ-агенты ведут всё от идеи до ролика. Плюс база того, что залетает'},
- {d:22,w:'Вт',t:'Финал: карусели и ролики',s:'Насмотренность и тексты с картинками. А для монтажа у меня сюрприз'}
+ {d:12,w:'Сб',t:'Твой ИИ-помощник 24/7',b:['Соберём вместе: ответы клиентам, дела, напоминания','Решишь, какие задачи отдать ему первыми','Узнаешь, какую ещё рутину отдать нейросети: в работе и в жизни'],z:'своего помощника в телефоне'},
+ {d:17,w:'Чт',fl:'флагманский эфир',t:'Мой контент делают ИИ-агенты',b:['Увидишь главного агента и его команду','Покажу путь ролика от идеи до ленты','Поймёшь, как сделать свои ИИ-решения так же'],z:'мою базу того, что залетает (хуки, конструкции, время выкладки)'},
+ {d:22,w:'Вт',t:'Контент, который хочется сохранить',b:['Научишься делать карусели, тексты и картинки','Прокачаешь насмотренность и разберёшь свой инстаграм','Монтаж роликов и мой AI-движок'],z:'как говорить с нейросетью, чтобы она понимала'}
 ];
 const SURPRISE='Ты приятно удивишься. Весь 2027 год тебя будет поддерживать твоя ИИ-команда, и она уже ждёт тебя.';
 /* календарь: день: [название, текст] ; s = сюрприз, e = эфир */
@@ -344,17 +348,17 @@ const CAL={
  9:['Тексты твоим голосом','Помощник читает твои посты и пишет так, как пишешь ты.'],
  10:['Строгий редактор','Находит, где текст звучит как робот, где вода и где ошибки.'],
  11:['s'],
- 12:['Эфир в 20:00 по Москве','Твой первый ИИ-помощник. Кто придёт вживую, получит подарок от тайного Санты.','e'],
+ 12:['Эфир в 20:00 по Москве','Твой ИИ-помощник 24/7. Кто придёт вживую, получит подарок от тайного Санты.','e'],
  13:['Новогодняя фотосессия','Один запрос, и у тебя праздничные фото в одном стиле.'],
  14:['Анализ своего инстаграма','Нейросеть показывает, что у тебя заходит и что можно убрать.'],
  15:['Подсмотреть у конкурентов','Смотришь, что работает у других, и забираешь себе лучшее.'],
  16:['Контент-план','Нейросеть раскладывает идеи по дням, и ты знаешь, что выкладывать.'],
- 17:['Эфир в 20:00 по Москве','Моя AI-система контента: ИИ-агенты ведут всё от идеи до ролика. Плюс база того, что залетает.','e'],
+ 17:['Эфир в 20:00 по Москве','Мой контент делают ИИ-агенты. Заберёшь мою базу того, что залетает.','e'],
  18:['Сценарии роликов','Нейросеть пишет сценарий по твоей теме и твоим голосом.'],
  19:['Обложка в твоём стиле','Обложки, по которым тебя узнают в ленте.'],
  20:['5 сайтов, где искать идеи','Места для насмотренности, о которых мало кто знает.'],
  21:['s'],
- 22:['Эфир в 20:00 по Москве','Финал: карусели и ролики. А для монтажа у меня сюрприз. Кто придёт вживую, получит ещё и подарок от тайного Санты.','e'],
+ 22:['Эфир в 20:00 по Москве','Контент, который хочется сохранить. Кто придёт вживую, получит ещё и подарок от тайного Санты.','e'],
  23:['s'],24:['s'],25:['s']
 };
 const whyLine=d=>d<=12?'Первый эфир уже в субботу. Каждому, кто придёт вживую, подарок от тайного Санты.':d<=17?'Следующий эфир уже в четверг. Каждому, кто придёт вживую, подарок от тайного Санты.':d<=22?'Финальный эфир во вторник. Каждому, кто придёт вживую, подарок от тайного Санты.':'Записи всех эфиров уже внутри.';
@@ -393,7 +397,7 @@ if(document.fonts)document.fonts.ready.then(()=>{fitSub();fitShar();dispatchEven
 
 /* эфиры */
 const past=d=>day>d||(day===d&&hour>=23);
-$('ecards').innerHTML=EF.map(e=>`<article class="ec${past(e.d)?' past':''}"><div class="d"><b>${e.d}</b><span>${e.w} · дек</span><em>Запись внутри</em></div><div>${e.fl?`<p class="gv fl">${e.fl}</p>`:''}<h3>${e.t}</h3><p class="s">${e.s}</p></div></article>`).join('');
+$('ecards').innerHTML=EF.map(e=>`<article class="ec${past(e.d)?' past':''}"><div class="d"><b>${e.d}</b><span>${e.w} · дек</span><em>Запись внутри</em></div><div>${e.fl?`<p class="gv fl">${e.fl}</p>`:''}<h3>${e.t}</h3><ul class="eb">${e.b.map(x=>`<li>${x}</li>`).join('')}</ul><p class="z"><b>Заберёшь:</b> ${e.z}</p></div></article>`).join('');
 if(day>=23)$('live2').hidden=true;
 $('why').textContent=whyLine(day);
 
