@@ -79,7 +79,7 @@ h2{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase
 .ec .d em{display:none;font-style:normal;margin-top:8px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--zol2);border:1px solid var(--zol);border-radius:6px;padding:3px 4px;line-height:1.2}
 .ec.past .d b{opacity:.45}.ec.past .d em{display:block}
 .ec .fl{font-size:22px;margin:0 0 2px;color:var(--zol2);line-height:1}
-.ec h3{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase;font-size:22px;line-height:1;margin:0 0 6px}
+.ec h3{font-family:"Montserrat",sans-serif;font-weight:700;text-transform:none;letter-spacing:0;font-size:19px;line-height:1.25;margin:0 0 10px}
 .ec .eb{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .ec .eb li{position:relative;padding-left:16px;font-size:14.5px;line-height:1.4;color:#efe4cf}
 .ec .eb li::before{content:"✦";position:absolute;left:0;top:1px;font-size:10px;color:var(--zol)}
@@ -94,7 +94,13 @@ h2{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase
 
 /* 3. что внутри + календарь */
 .bonus{font-size:13px;font-weight:500;color:rgba(246,239,228,.7)}
-.dom{margin:28px 0 0}
+.dom{position:relative;margin:0}
+.pl{position:absolute;transform:translate(-50%,-50%);width:min(36px,9.4vw);height:min(34px,8.9vw);padding:0;display:flex;align-items:center;justify-content:center;border:0;border-radius:6px;font:800 clamp(14px,4vw,16px)/1 "Montserrat",sans-serif;color:#3a2410;background:linear-gradient(#e9cf96,#b88d45);box-shadow:0 1px 4px rgba(0,0,0,.6);cursor:pointer}
+.pl::before{content:"";position:absolute;inset:-5px}
+.pl.closed{background:linear-gradient(#6d5a3c,#4a3a24);color:#e6d3a8}
+.pl.ef{background:linear-gradient(#2f5a43,#1E3B2C);color:var(--sl);box-shadow:0 0 0 1px var(--zol),0 1px 4px rgba(0,0,0,.6)}
+.pl.today{background:linear-gradient(#fff4d2,#e3ba6c);color:#3a2410;animation:glow 2s ease-in-out infinite}
+.pl:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .dom img{border-radius:20px;border:1px solid rgba(201,161,90,.45)}
 .hint{margin:16px 0 14px;font-size:14px;font-weight:500;color:rgba(246,239,228,.8)}
 .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto;max-width:330px}
@@ -121,7 +127,7 @@ h2{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase
 .bub{background:var(--sl);color:var(--barhat);border-radius:16px 16px 16px 4px;padding:6px 14px;margin-bottom:22px;font-family:"GoodVibes",cursive;font-size:26px;line-height:1.1;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .card{position:relative;max-width:520px;margin:0 auto;background:linear-gradient(#fbf3e2,#efdfbd);color:var(--txt);border-radius:22px;padding:22px 20px 14px;box-shadow:0 -10px 40px rgba(20,2,6,.45);text-align:center}
 .card .m{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a8823f}
-.card h3{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase;font-size:26px;line-height:1;margin:6px 32px 10px;color:var(--barhat)}
+.card h3{font-family:"Montserrat",sans-serif;font-weight:700;text-transform:none;font-size:20px;line-height:1.25;margin:6px 32px 10px;color:var(--barhat)}
 .card p{margin:0 auto;max-width:330px;font-size:15px;line-height:1.5}
 .card .st{margin:12px 0 0;font-size:13px;font-weight:600;color:var(--lak)}
 .card .x{color:var(--barhat)}
@@ -184,11 +190,16 @@ h2{margin:0 0 18px}.who h3{margin:64px 0 24px}
 .rv figcaption{font-size:14px;font-weight:400}
 .gv.acc,.ec .fl,.yu2 .gv,.who .end,.scroll .gv{font-size:30px}
 .gv.acc,.who .end{text-align:center}
-.cap.hint{margin:16px 0 14px}.cap.etime{margin-top:4px}
+.cap.hint{margin:24px 0 12px}.cap.etime{margin-top:4px}
 .why{font-size:16px;font-weight:400}.then{font-size:14px;font-weight:400}
-.yu2{text-align:center}.yu2 img{margin:0 auto}.yu2 .body{text-align:left}
+.yu2{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:center;text-align:left}
+.yu2 img{width:112px;height:112px;margin:0}
+.yu2 .gv{margin:0 0 2px;line-height:1}
+.yu2 .intro,.yu2 .body,.yu2 .cap{text-align:left}
+.yu2 .intro{margin:0 0 8px}.yu2 .body{margin:0 0 8px}.yu2 .cap{margin:0}
+@media(max-width:370px){.yu2{grid-template-columns:84px 1fr;gap:12px}.yu2 img{width:84px;height:84px}}
 footer{font-size:13px}
-@media(prefers-reduced-motion:reduce){.shk,.shk i,.shar.shaking img,.shar.shaking #globe,.t.today,.sheet.on .cookie img,.scroll.roll{animation:none}.pred,.sheet,.veil{transition:none}}
+@media(prefers-reduced-motion:reduce){.shk,.shk i,.shar.shaking img,.shar.shaking #globe,.t.today,.pl.today,.sheet.on .cookie img,.scroll.roll{animation:none}.pred,.sheet,.veil{transition:none}}
 @media(max-width:370px){.t{width:52px;height:60px}.t b{font-size:25px}.grid{max-width:300px}.cell b{font-size:30px}.big{font-size:56px}}
 @media(min-width:420px){.t{width:64px;height:70px}.grid{max-width:360px}}
 @media(min-width:700px){body{padding:24px 0}.wrap{border-radius:24px;overflow:hidden}}
@@ -240,10 +251,12 @@ footer{font-size:13px}
   <div class="ecards" id="ecards"></div>
   <div class="yu2">
     <img src="img/yulia-ava.jpg" alt="Юля Малина">
-    <p class="gv">разборы</p>
-    <p class="intro">На эфирах разборы, как на личной консультации</p>
-    <p class="body" id="live2">Кто придёт вживую, может сразу получить ответ на свой вопрос и подарок от тайного Санты.</p>
-    <p class="cap">Все эфиры в записи, смотри в своём темпе.</p>
+    <div class="yt">
+      <p class="gv">разборы</p>
+      <p class="intro">На эфирах разборы, как на личной консультации</p>
+      <p class="body" id="live2">Кто придёт вживую, может сразу получить ответ на свой вопрос и подарок от тайного Санты.</p>
+      <p class="cap">Все эфиры в записи, смотри в своём темпе.</p>
+    </div>
   </div>
 </section>
 
@@ -264,9 +277,8 @@ footer{font-size:13px}
   </ul>
   <p class="gv acc">и ещё сюрпризы</p>
   <p class="body">И ещё десятки подарков-сюрпризов. Санта в этом году щедрый, и часть из них пока держим в секрете.</p>
-  <figure class="dom"><img src="img/dom.jpg" alt="Заснеженный дом из красного кирпича, адвент-календарь клуба"></figure>
-  <p class="cap hint">Нажми на число, и печенька расскажет, что внутри</p>
-  <div class="grid" id="grid"></div>
+  <p class="cap hint">Нажми на окошко, и печенька расскажет, что внутри</p>
+  <figure class="dom" id="dom"><img src="img/dom.jpg" alt="Заснеженный дом из красного кирпича, на окнах таблички с числами 7–25 декабря"></figure>
   <p class="gv acc" style="margin-top:28px">в любой день</p>
   <p class="intro" style="margin-top:4px">Присоединиться можно в любой день, подарки уже ждут тебя. А в чате клуба знакомимся, общаемся и проводим разборы.</p>
 </section>
@@ -452,11 +464,12 @@ const shake=()=>{if(busy)return;busy=true;hidePred();shar.classList.add('shaking
 $('shk').addEventListener('click',shake);
 
 /* календарь 7–25 */
-const grid=$('grid');
+const grid=$('dom');
 const isOpen=d=>d<=day;
-for(let d=7;d<=25;d++){const ef=CAL[d][2]==='e';const b=document.createElement('button');b.type='button';b.className='t'+(ef?' ef':'')+(isOpen(d)?' open':' fut')+(d===day?' today':'');b.dataset.d=d;
- b.innerHTML=`<b>${d}</b><span>${WD[wd(d)]}</span>${isOpen(d)?'<small>внутри</small>':ef?'<small>эфир</small>':''}`;
- b.setAttribute('aria-label',`${d} декабря`);grid.append(b)}
+const PL={7:[10,62],8:[23.4,62.5],9:[35.6,62.5],10:[63.8,62.5],11:[76.4,62.5],12:[9.5,47],13:[92,47],14:[25.8,46],15:[37,46],16:[65.4,46],17:[51.7,46.5],18:[77,46],19:[37.5,31],20:[55,31.5],21:[72,32.5],22:[88.3,63],23:[50.3,63.5],24:[43.7,71.5],25:[22.5,35]};
+for(let d=7;d<=25;d++){const ef=CAL[d][2]==='e';const b=document.createElement('button');b.type='button';b.className='pl'+(ef?' ef':'')+(isOpen(d)?'':' closed')+(d===day?' today':'');b.dataset.d=d;b.textContent=d;
+ b.style.left=PL[d][0]+'%';b.style.top=PL[d][1]+'%';
+ b.setAttribute('aria-label',`${d} декабря${ef?', эфир':''}${isOpen(d)?', уже внутри':''}`);grid.append(b)}
 const sheet=$('sheet'),veil=$('veil');let cur=0,lastBtn=null,ag=0;
 const fill=d=>{cur=d;const [t,p,k]=CAL[d];const s=t==='s';
  $('cM').textContent=`${d} декабря · ${WD[wd(d)]}`;$('cT').textContent=s?'Сюрприз':t;$('cP').textContent=s?SURPRISE:p;
@@ -466,7 +479,7 @@ const fill=d=>{cur=d;const [t,p,k]=CAL[d];const s=t==='s';
  const pv=$('cPrev'),nx=$('cNext');pv.textContent='‹ '+(d-1);nx.textContent=(d+1)+' ›';pv.hidden=d<=7;nx.hidden=d>=25};
 const openDay=(d,btn)=>{lastBtn=btn||lastBtn;fill(d);sheet.classList.add('on');veil.classList.add('on');setTimeout(()=>$('cT').focus({preventScroll:true}),60);if(!history.state||!history.state.card)history.pushState({card:1},'')};
 const closeDay=(fromPop)=>{if(!sheet.classList.contains('on'))return;sheet.classList.remove('on');veil.classList.remove('on');if(lastBtn)lastBtn.focus({preventScroll:true});if(!fromPop&&history.state&&history.state.card)history.back()};
-grid.addEventListener('click',e=>{const b=e.target.closest('.t');if(b)openDay(+b.dataset.d,b)});
+grid.addEventListener('click',e=>{const b=e.target.closest('.pl');if(b)openDay(+b.dataset.d,b)});
 $('cX').onclick=()=>closeDay();veil.onclick=()=>closeDay();
 $('cPrev').onclick=()=>cur>7&&fill(cur-1);$('cNext').onclick=()=>cur<25&&fill(cur+1);
 addEventListener('popstate',()=>closeDay(true));
