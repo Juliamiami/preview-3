@@ -53,13 +53,15 @@ h1{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase
 
 /* общие блоки */
 .blk{padding:96px 24px 0}
+.blk,.efiry,.who{text-align:left}
+.blk h2,.efiry h2,.who h2,.who h3{text-align:center}
 #b1{padding-top:44px}
 h2{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase;font-size:40px;line-height:.95;margin:0 0 16px;text-wrap:balance}
-.lead{font-size:18px;font-weight:600;line-height:1.35;margin:0 auto 16px;max-width:342px}
-.p{margin:0 auto 16px;max-width:320px}
-.dots{list-style:none;margin:0 auto 20px;padding:0;display:grid;gap:14px;max-width:320px}
-.dots li{position:relative;padding-top:12px}
-.dots li::before{content:"";position:absolute;left:50%;top:0;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--zol)}
+.lead{font-size:18px;font-weight:600;line-height:1.35;margin:0 0 16px}
+.p{margin:0 0 16px}
+.dots{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px}
+.dots li{position:relative;padding-left:20px}
+.dots li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--zol)}
 .acc{font-size:34px;margin:8px 0 6px}
 .mut{color:rgba(246,239,228,.8);font-size:15px;font-weight:500}
 
@@ -67,8 +69,8 @@ h2{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase
 .efiry{background:var(--hvoya);margin-top:96px;padding:72px 24px 64px;position:relative}
 .efiry::before,.efiry::after{content:"";position:absolute;left:0;right:0;height:5px;background:repeating-linear-gradient(90deg,var(--zol) 0 18px,transparent 18px 26px);opacity:.75}
 .efiry::before{top:0}.efiry::after{bottom:0}
-.sol{font-size:20px;font-weight:600;line-height:1.35;margin:0 auto 28px;max-width:320px}
-.etime{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--zol);margin:0 auto 8px;max-width:300px}
+.sol{font-size:20px;font-weight:600;line-height:1.35;margin:0 0 28px}
+.etime{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--zol);margin:0 0 8px}
 .ecards{display:grid;gap:12px;margin:28px 0 0;text-align:left}
 .ec{display:grid;grid-template-columns:56px 1fr;gap:0 14px;align-items:start;padding:16px 16px 16px 10px;border-radius:16px;background:linear-gradient(160deg,#2a4f3b,#1a3326);border:1px solid rgba(201,161,90,.7)}
 .ec .d{text-align:center;border-right:1px solid rgba(201,161,90,.45);padding:4px 10px 0 0;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-start}
@@ -84,17 +86,17 @@ h2{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase
 .ec .z{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:rgba(201,161,90,.16);border:1px solid rgba(201,161,90,.45);font-size:14.5px;line-height:1.4;color:var(--sl)}
 .ec .z b{color:var(--zol2);font-weight:700}
 .yu2{margin:40px auto 0}
-.yu2 img{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:50% 40%;border:2px solid var(--zol);margin:0 auto}
+.yu2 img{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:50% 40%;border:2px solid var(--zol);margin:0}
 .yu2 .gv{font-size:32px;margin:12px 0 4px}
-.yu2 .c1{font-size:17px;font-weight:600;margin:0 auto 10px;max-width:300px}
-.yu2 .c2{font-size:15px;margin:0 auto 10px;max-width:320px;color:#efe4cf}
+.yu2 .c1{font-size:17px;font-weight:600;margin:0 0 10px}
+.yu2 .c2{font-size:15px;margin:0 0 10px;color:#efe4cf}
 .yu2 .c3{font-size:13px;font-weight:500;color:rgba(246,239,228,.8);margin:0}
 
 /* 3. что внутри + календарь */
 .bonus{font-size:13px;font-weight:500;color:rgba(246,239,228,.7)}
 .dom{margin:28px 0 0}
 .dom img{border-radius:20px;border:1px solid rgba(201,161,90,.45)}
-.hint{margin:16px auto 14px;max-width:300px;font-size:14px;font-weight:500;color:rgba(246,239,228,.8)}
+.hint{margin:16px 0 14px;font-size:14px;font-weight:500;color:rgba(246,239,228,.8)}
 .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto;max-width:330px}
 .t{position:relative;width:58px;height:64px;border-radius:14px;border:1.5px solid transparent;background:var(--barhat);color:var(--sl);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;gap:1px}
 .t b{font-family:"Druk",Impact,sans-serif;font-weight:500;font-size:28px;line-height:.9}
@@ -106,7 +108,7 @@ h2{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase
 .t.ef.open{border-color:var(--zol)}
 .t.today{animation:glow 2s ease-in-out infinite}
 @keyframes glow{50%{box-shadow:0 0 0 3px rgba(240,217,166,.45)}}
-.cap2{margin:24px auto 0;max-width:320px;font-size:16px;font-weight:500}
+.cap2{margin:24px 0 0;font-size:16px;font-weight:500}
 /* нижняя карточка печеньки */
 .veil{position:fixed;inset:0;z-index:20;background:rgba(20,2,6,.4);opacity:0;pointer-events:none;transition:opacity .25s}
 .veil.on{opacity:1;pointer-events:auto}
@@ -150,9 +152,9 @@ h2{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase
 .scroll.roll{animation:unroll .6s ease-out backwards}
 @keyframes unroll{from{clip-path:inset(-20px -14px 100% -14px)}to{clip-path:inset(-20px -14px -20px -14px)}}
 .scroll .gv{font-size:min(8vw,32px);white-space:nowrap;color:var(--lak);margin:0 0 16px}
-.stars{list-style:none;margin:0 auto 18px;padding:0;display:grid;gap:10px}
-.stars li{font-size:17px;font-weight:600;line-height:1.35}
-.stars li::before{content:"✦";display:block;color:var(--zol);font-size:13px;line-height:1;margin-bottom:4px}
+.stars{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px;text-align:left}
+.stars li{position:relative;padding-left:22px;font-size:17px;font-weight:600;line-height:1.35}
+.stars li::before{content:"✦";position:absolute;left:0;top:.25em;color:var(--zol);font-size:13px;line-height:1}
 .worth{margin:0;font-size:16px;font-weight:500}
 .worth b{display:block;font-family:"Druk",Impact,sans-serif;font-weight:500;font-size:40px;line-height:1.05;color:var(--lak)}
 .seal{position:relative;height:72px;margin:10px 0}
@@ -336,9 +338,9 @@ const F=[
  ['Твой первый помощник появится раньше, чем уберёшь ёлку. Собираем его в субботу, 12 декабря.',12]
 ];
 const EF=[
- {d:12,w:'Сб',t:'Твой ИИ-помощник 24/7',b:['Соберём вместе: ответы клиентам, дела, напоминания','Решишь, какие задачи отдать ему первыми','Узнаешь, какую ещё рутину отдать нейросети: в работе и в жизни'],z:'своего помощника в телефоне'},
- {d:17,w:'Чт',fl:'флагманский эфир',t:'Мой контент делают ИИ-агенты',b:['Увидишь главного агента и его команду','Покажу путь ролика от идеи до ленты','Поймёшь, как сделать свои ИИ-решения так же'],z:'мою базу того, что залетает (хуки, конструкции, время выкладки)'},
- {d:22,w:'Вт',t:'Контент, который хочется сохранить',b:['Научишься делать карусели, тексты и картинки','Прокачаешь насмотренность и разберёшь свой инстаграм','Монтаж роликов и мой AI-движок'],z:'как говорить с нейросетью, чтобы она понимала'}
+ {d:12,w:'Сб',t:'Возможности ИИ в твоей жизни',b:['Личный ассистент, который помнит все дела и работает 24/7.','Какие задачи отдать ему первыми, чтобы освободить время.','Как общаться с нейросетью на «ты», чтобы она понимала с полуслова.'],z:'правую руку в телефоне, которая уже работает на тебя.'},
+ {d:17,w:'Чт',fl:'флагманский эфир',t:'Моя система контента с ИИ-агентами',b:['Как у меня ролик проходит путь от идеи до публикации.','Почему хаос в чатах не даёт результата и как это исправить.','Как найти своего персонажа в соцсетях.'],z:'пак хуков и структур из того, что у меня залетает.'},
+ {d:22,w:'Вт',t:'Финал: полный цикл с агентами',b:['Насмотренность, карусели и монтаж роликов.','Как вывести агентов из одного чата в свои приложения.','Покажу Малинку, которая управляет целой командой помощников.'],z:'пак монтажа в подарок.'}
 ];
 const SURPRISE='Ты приятно удивишься. Весь 2027 год тебя будет поддерживать твоя ИИ-команда, и она уже ждёт тебя.';
 /* календарь: день: [название, текст] ; s = сюрприз, e = эфир */
@@ -348,17 +350,17 @@ const CAL={
  9:['Тексты твоим голосом','Помощник читает твои посты и пишет так, как пишешь ты.'],
  10:['Строгий редактор','Находит, где текст звучит как робот, где вода и где ошибки.'],
  11:['s'],
- 12:['Эфир в 20:00 по Москве','Твой ИИ-помощник 24/7. Кто придёт вживую, получит подарок от тайного Санты.','e'],
+ 12:['Эфир в 20:00 по Москве','Возможности ИИ в твоей жизни. Кто придёт вживую, получит подарок от тайного Санты.','e'],
  13:['Новогодняя фотосессия','Один запрос, и у тебя праздничные фото в одном стиле.'],
  14:['Анализ своего инстаграма','Нейросеть показывает, что у тебя заходит и что можно убрать.'],
  15:['Подсмотреть у конкурентов','Смотришь, что работает у других, и забираешь себе лучшее.'],
  16:['Контент-план','Нейросеть раскладывает идеи по дням, и ты знаешь, что выкладывать.'],
- 17:['Эфир в 20:00 по Москве','Мой контент делают ИИ-агенты. Заберёшь мою базу того, что залетает.','e'],
+ 17:['Эфир в 20:00 по Москве','Моя система контента с ИИ-агентами. Заберёшь пак хуков и структур из того, что у меня залетает.','e'],
  18:['Сценарии роликов','Нейросеть пишет сценарий по твоей теме и твоим голосом.'],
  19:['Обложка в твоём стиле','Обложки, по которым тебя узнают в ленте.'],
  20:['5 сайтов, где искать идеи','Места для насмотренности, о которых мало кто знает.'],
  21:['s'],
- 22:['Эфир в 20:00 по Москве','Контент, который хочется сохранить. Кто придёт вживую, получит ещё и подарок от тайного Санты.','e'],
+ 22:['Эфир в 20:00 по Москве','Финал: полный цикл с агентами. Кто придёт вживую, получит ещё и подарок от тайного Санты.','e'],
  23:['s'],24:['s'],25:['s']
 };
 const whyLine=d=>d<=12?'Первый эфир уже в субботу. Каждому, кто придёт вживую, подарок от тайного Санты.':d<=17?'Следующий эфир уже в четверг. Каждому, кто придёт вживую, подарок от тайного Санты.':d<=22?'Финальный эфир во вторник. Каждому, кто придёт вживую, подарок от тайного Санты.':'Записи всех эфиров уже внутри.';
