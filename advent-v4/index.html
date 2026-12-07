@@ -95,11 +95,9 @@ h2{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase
 /* 3. что внутри + календарь */
 .bonus{font-size:13px;font-weight:500;color:rgba(246,239,228,.7)}
 .dom{position:relative;margin:0}
-.pl{position:absolute;transform:translate(-50%,-50%);width:min(36px,9.4vw);height:min(34px,8.9vw);padding:0;display:flex;align-items:center;justify-content:center;border:0;border-radius:6px;font:800 clamp(14px,4vw,16px)/1 "Montserrat",sans-serif;color:#3a2410;background:linear-gradient(#e9cf96,#b88d45);box-shadow:0 1px 4px rgba(0,0,0,.6);cursor:pointer}
-.pl::before{content:"";position:absolute;inset:-5px}
-.pl.closed{background:linear-gradient(#6d5a3c,#4a3a24);color:#e6d3a8}
-.pl.ef{background:linear-gradient(#2f5a43,#1E3B2C);color:var(--sl);box-shadow:0 0 0 1px var(--zol),0 1px 4px rgba(0,0,0,.6)}
-.pl.today{background:linear-gradient(#fff4d2,#e3ba6c);color:#3a2410;animation:glow 2s ease-in-out infinite}
+.pl{position:absolute;transform:translate(-50%,-50%);font-family:"Druk",Impact,sans-serif;font-size:clamp(11px,3.2vw,16px);line-height:1;color:#3a2410;background:linear-gradient(#e9cf96,#b88d45);border:0;border-radius:4px;padding:3px 5px 2px;box-shadow:0 1px 3px rgba(0,0,0,.5);cursor:pointer}
+.pl::before{content:"";position:absolute;inset:-12px -8px}
+.pl.today{animation:glow 1.6s ease-in-out infinite;background:linear-gradient(#fff3cf,#e1b86a)}
 .pl:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .dom img{border-radius:20px;border:1px solid rgba(201,161,90,.45)}
 .hint{margin:16px 0 14px;font-size:14px;font-weight:500;color:rgba(246,239,228,.8)}
@@ -466,7 +464,7 @@ $('shk').addEventListener('click',shake);
 /* календарь 7–25 */
 const grid=$('dom');
 const isOpen=d=>d<=day;
-const PL={7:[10,62],8:[23.4,62.5],9:[35.6,62.5],10:[63.8,62.5],11:[76.4,62.5],12:[9.5,47],13:[92,47],14:[25.8,46],15:[37,46],16:[65.4,46],17:[51.7,46.5],18:[77,46],19:[37.5,31],20:[55,31.5],21:[72,32.5],22:[88.3,63],23:[50.3,63.5],24:[43.7,71.5],25:[22.5,35]};
+const PL={7:[10,62],8:[24.2,62.5],9:[34.7,62.5],10:[66.2,62.5],11:[74,62.5],12:[9.5,47],13:[92,47],14:[25.8,46],15:[37,46],16:[66.2,46],17:[51.7,46.5],18:[76.2,46],19:[37.5,31],20:[55,31.5],21:[72,32.5],22:[88.3,63],23:[50.3,63.5],24:[43.7,71.5],25:[22.5,35]};
 for(let d=7;d<=25;d++){const ef=CAL[d][2]==='e';const b=document.createElement('button');b.type='button';b.className='pl'+(ef?' ef':'')+(isOpen(d)?'':' closed')+(d===day?' today':'');b.dataset.d=d;b.textContent=d;
  b.style.left=PL[d][0]+'%';b.style.top=PL[d][1]+'%';
  b.setAttribute('aria-label',`${d} декабря${ef?', эфир':''}${isOpen(d)?', уже внутри':''}`);grid.append(b)}
