@@ -265,7 +265,7 @@ const shar=$('shar');let last=-1,busy=false;
 const shake=()=>{if(busy)return;busy=true;close();shar.classList.add('shaking');if(navigator.vibrate)navigator.vibrate([40,60,40]);
  let i;do{i=Math.floor(Math.random()*F.length)}while(i===last);last=i;
  setTimeout(()=>{shar.classList.remove('shaking');busy=false;
-  open(`<img class="fimg" src="img/ag-3.jpg" alt=""><div class="meta">Предсказание на 2027</div><h3 id="st">${F[i]}</h3><p>Такое дело ждёт тебя в одном из окон.</p>`,
+  open(`<div class="meta">Предсказание на 2027</div><h3 id="st">${F[i]}</h3><p>Такое дело ждёт тебя в одном из окон.</p>`,
    go+`<button type="button" id="sagain">Ещё раз</button>`)},1500)};
 const listen=()=>{let lt=0;addEventListener('devicemotion',e=>{const a=e.accelerationIncludingGravity;if(!a)return;const m=Math.abs(a.x||0)+Math.abs(a.y||0)+Math.abs(a.z||0);const n=Date.now();if(m>34&&n-lt>2500){lt=n;shake()}})};
 let asked=false;
