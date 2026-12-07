@@ -25,7 +25,7 @@ img{max-width:100%;display:block}
 button{font:inherit;color:inherit}
 
 /* 0. первый экран: сетка в три ряда, шар по центру свободного ряда */
-.hero{position:relative;display:grid;grid-template-rows:auto 1fr auto;height:100svh;min-height:620px;max-height:980px;overflow:hidden;
+.hero{position:relative;display:grid;grid-template-rows:auto auto auto;overflow:hidden;
  background:radial-gradient(60% 45% at 50% 55%,#a51d2e 0%,#8E1624 45%,#5E0E19 100%)}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
  background:radial-gradient(28px 28px at 12% 18%,rgba(240,217,166,.55),transparent 70%),radial-gradient(40px 40px at 86% 14%,rgba(240,217,166,.35),transparent 70%),radial-gradient(22px 22px at 8% 64%,rgba(240,217,166,.4),transparent 70%),radial-gradient(34px 34px at 92% 58%,rgba(240,217,166,.35),transparent 70%),radial-gradient(18px 18px at 24% 86%,rgba(240,217,166,.45),transparent 70%),radial-gradient(26px 26px at 78% 88%,rgba(240,217,166,.35),transparent 70%);filter:blur(2px)}
@@ -35,8 +35,8 @@ button{font:inherit;color:inherit}
 h1{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase;font-size:min(21vw,104px);line-height:.9;margin:4px 0 0}
 .sub{margin:10px auto 0;font-weight:500;line-height:1.35;display:flex;flex-direction:column;align-items:center}
 .sub span{display:inline-block;white-space:nowrap}
-.h-mid{position:relative;z-index:2;display:grid;place-items:center;min-height:0}
-.shar{position:relative;width:min(84vw,46svh,380px)}
+.h-mid{position:relative;z-index:2;display:grid;place-items:center;min-height:0;margin-top:6px}
+.shar{position:relative;width:min(calc(100vw - 24px),536px)}
 .shar img{width:100%;height:auto}
 .shar.shaking img,.shar.shaking #globe{animation:jolt .45s ease-in-out 2}
 @keyframes jolt{25%{transform:translate(-6px,2px) rotate(-1.2deg) scale(1.03)}75%{transform:translate(6px,-2px) rotate(1.2deg) scale(1.03)}}
@@ -53,6 +53,7 @@ h1{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase
 
 /* общие блоки */
 .blk{padding:96px 24px 0}
+#b1{padding-top:44px}
 h2{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase;font-size:40px;line-height:.95;margin:0 0 16px;text-wrap:balance}
 .lead{font-size:18px;font-weight:600;line-height:1.35;margin:0 auto 16px;max-width:342px}
 .p{margin:0 auto 16px;max-width:320px}
@@ -181,7 +182,7 @@ footer a{color:var(--zol2)}
   <div class="h-top">
     <p class="kick gv">Юля Малина · закрытый клуб декабря</p>
     <h1>AI-адвент</h1>
-    <p class="sub" id="sub"><span>Каждый день подарок от AI-печеньки,</span><span>чтобы рутину взяла нейросеть</span></p>
+    <p class="sub" id="sub"><span>Каждый день новый подарок,</span><span>чтобы рутину взяла нейросеть</span></p>
   </div>
   <div class="h-mid">
     <div class="shar" id="shar">
@@ -276,7 +277,7 @@ footer a{color:var(--zol2)}
       <li>3 живых эфира со мной</li>
       <li>Уютный чат клуба с поддержкой</li>
       <li>Записи всех эфиров</li>
-      <li>Каждый день новый подарок от AI-печеньки</li>
+      <li>Каждый день новый подарок</li>
       <li>Подарки тайного Санты на эфирах и сюрпризы клуба</li>
     </ul>
     <p class="worth">Всё это стоимостью минимум<b>20 000 ₽</b></p>
@@ -382,6 +383,13 @@ const wd=d=>new Date(Date.UTC(2026,11,d)).getUTCDay();
 const fitSub=()=>{const s=$('sub'),max=Math.min(20,innerWidth*.05);let fs=max;s.style.fontSize=fs+'px';const w=s.clientWidth-40;
  while(fs>11&&[...s.children].some(c=>c.offsetWidth>w)){fs-=.25;s.style.fontSize=fs+'px'}};
 fitSub();addEventListener('resize',fitSub);
+const R=782/640,OV=.08; /* низ картинки (рукав) уходит под кнопку на 8% высоты */
+const fitShar=()=>{const sh=$('shar'),top=document.querySelector('.h-top'),bot=document.querySelector('.h-bot'),col=document.querySelector('.wrap').clientWidth;
+ const avail=innerHeight-top.offsetHeight-bot.offsetHeight-14;
+ const w=Math.max(260,Math.min(col-24,536,avail/(R*(1-OV))));
+ sh.style.width=w+'px';bot.style.marginTop=(-w*R*OV)+'px'};
+fitShar();addEventListener('resize',fitShar);
+if(document.fonts)document.fonts.ready.then(()=>{fitSub();fitShar();dispatchEvent(new Event('resize'))});
 
 /* эфиры */
 const past=d=>day>d||(day===d&&hour>=23);
