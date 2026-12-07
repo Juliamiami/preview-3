@@ -379,7 +379,7 @@ const wd=d=>new Date(Date.UTC(2026,11,d)).getUTCDay();
  pv.onclick=()=>go(cur()-1);nx.onclick=()=>go(cur()+1);tr.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);items.forEach(f=>f.querySelector('img').addEventListener('load',upd));upd();}
 
 /* подзаголовок строго в две строки: уменьшаем кегль, пока обе строки влезают */
-const fitSub=()=>{const s=$('sub'),max=Math.min(20,innerWidth*.05);let fs=max;s.style.fontSize=fs+'px';const w=s.clientWidth;
+const fitSub=()=>{const s=$('sub'),max=Math.min(20,innerWidth*.05);let fs=max;s.style.fontSize=fs+'px';const w=s.clientWidth-40;
  while(fs>11&&[...s.children].some(c=>c.offsetWidth>w)){fs-=.25;s.style.fontSize=fs+'px'}};
 fitSub();addEventListener('resize',fitSub);
 
