@@ -210,6 +210,7 @@ footer{font-size:13px}
 .faq b{color:var(--zol2);font-weight:700}
 .faq a{color:var(--sl);text-decoration:underline;text-decoration-color:var(--zol);text-underline-offset:3px}
 /* ==== ПЕРЕНОСЫ: без одиноких слов ==== */
+.nw{white-space:nowrap}
 h1,h2,.who h3,.intro,.cap,.gv,.card h3,.ec h3,.why,.worth,.sub2,.rv figcaption,.ec li,.ec .z,.dots li,.stars li,.faq p,.yu2 p,.yu p{text-wrap:balance}
 @media(prefers-reduced-motion:reduce){.shk,.shk i,.shar.shaking img,.shar.shaking #globe,.t.today,.pl.today,.sheet.on .cookie img,.scroll.roll{animation:none}.pred,.sheet,.veil{transition:none}}
 @media(max-width:370px){.worth b{font-size:56px}.t{width:52px;height:60px}.t b{font-size:25px}.grid{max-width:300px}.cell b{font-size:30px}.big{font-size:56px}}
@@ -438,7 +439,14 @@ const fitSub=()=>{$('sub').classList.remove('wrap2');const s=$('sub'),max=Math.m
 const SHORT=/(^|[\s(«—])(в|и|с|к|о|у|а|я|на|по|но|не|из|от|до|за|во|со)\s+/gi;
 const T=root=>{(root||document).querySelectorAll('h2,h3,.intro,.body,.cap,.dots li,.ec h3,.ec li,.ec .z,.stars li,.worth,.why,.then,.rv figcaption,.faq p,.yu p,.yu2 p,#predT,#cT,#cP,#cS,.sub2').forEach(el=>{
   const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,last=null;
-  while(n=w.nextNode()){n.nodeValue=n.nodeValue.replace(SHORT,(m,a,b)=>a+b+'\u00a0').replace(SHORT,(m,a,b)=>a+b+'\u00a0');if(n.nodeValue.trim())last=n}
+  while(n=w.nextNode()){n.nodeValue=n.nodeValue.replace(/ (\d+\/\d+)/g,'\u00a0$1').replace(SHORT,(m,a,b)=>a+b+'\u00a0').replace(SHORT,(m,a,b)=>a+b+'\u00a0');if(n.nodeValue.trim())last=n}
+  /* слова с дефисом и 24/7 не рвутся: оборачиваем в nowrap */
+  const HY=/[0-9A-Za-zА-Яа-яЁё]+(?:[-\/][0-9A-Za-zА-Яа-яЁё]+)+/g;
+  [...(function*(){const w2=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let m;while(m=w2.nextNode())yield m})()].forEach(tn=>{
+   if(tn.parentNode.classList&&tn.parentNode.classList.contains('nw'))return;const v=tn.nodeValue;HY.lastIndex=0;if(!HY.test(v))return;HY.lastIndex=0;
+   const f=document.createDocumentFragment();let pos=0,mm;while(mm=HY.exec(v)){f.append(v.slice(pos,mm.index));const sp=document.createElement('span');sp.className='nw';sp.textContent=mm[0];f.append(sp);pos=mm.index+mm[0].length}
+   f.append(v.slice(pos));tn.replaceWith(f)});
+  last=null;{const w3=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let q;while(q=w3.nextNode())if(q.nodeValue.trim())last=q}
   if(last){const v=last.nodeValue.trimEnd(),i=v.lastIndexOf(' '),tail=v.slice(i+1);if(i>0&&tail.length<=11&&!tail.includes('\u00a0')&&(v.slice(0,i).split(' ').pop()+tail).length<=18)last.nodeValue=v.slice(0,i)+'\u00a0'+tail+last.nodeValue.slice(v.length)}
  })};
 fitSub();addEventListener('resize',fitSub);
