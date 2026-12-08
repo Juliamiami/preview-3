@@ -208,6 +208,12 @@ h2{margin:0 0 18px}.who h3{margin:64px 0 24px}
 .yu2 .intro{margin:0 0 8px}.yu2 .body{margin:0 0 8px}.yu2 .cap{margin:0}
 @media(max-width:370px){.yu2{grid-template-columns:84px 1fr;gap:12px}.yu2 img{width:84px;height:84px}}
 footer{font-size:13px}
+.och{position:relative;margin:36px -24px 0;overflow:hidden}
+.och img{width:100%;display:block}
+.och figcaption{position:absolute;left:0;right:0;top:6%;margin:0;text-align:center;font-size:min(10vw,44px);line-height:1;color:var(--zol2);text-shadow:0 2px 12px rgba(40,4,10,.75)}
+.och::before{content:"";position:absolute;left:0;right:0;top:0;height:12%;background:linear-gradient(var(--barhat),transparent);pointer-events:none;z-index:1}
+.och figcaption{z-index:2}
+.och::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18%;background:linear-gradient(transparent,var(--barhat));pointer-events:none}
 .faq{max-width:342px;margin:36px auto 0;text-align:left}
 .faq p{margin:0 0 12px;font-size:16px;font-weight:400;line-height:1.5;color:var(--sl)}
 .faq b{color:var(--zol2);font-weight:700}
@@ -315,7 +321,7 @@ h1,h2,.who h3,.intro,.cap,.gv,.card h3,.ec h3,.why,.worth,.sub2,.rv figcaption,.
     <figure class="rv"><figcaption><b>Ирина:</b> хотела запустить одного агента <i>→</i> запустила уже четырёх</figcaption><img src="img/otz-6.jpg" alt="Отзыв Ирины"></figure>
   </div>
   <div class="rnav"><button type="button" id="rPrev" aria-label="Предыдущий отзыв">‹</button><span id="rNum" aria-live="polite">1 / 6</span><button type="button" id="rNext" aria-label="Следующий отзыв">›</button></div>
-  <p class="gv end">Теперь твоя очередь</p>
+  <figure class="och"><img src="img/pryaniki-ochered.jpg" alt="Четыре пряничных человечка в колпаках с ноутбуком, подарком, письмом и кисточкой" loading="lazy"><figcaption class="gv">Теперь твоя очередь</figcaption></figure>
 </section>
 
 <!-- 5 · СВИТОК ЦЕНЫ -->
