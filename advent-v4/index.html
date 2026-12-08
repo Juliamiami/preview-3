@@ -142,11 +142,14 @@ h2{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase
 .yu p{margin:0}
 .who .ph{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 40%;border:2px solid var(--zol);margin:0 auto 18px}
 .who h3{font-family:"Druk",Impact,sans-serif;font-weight:500;text-transform:uppercase;font-size:36px;line-height:.95;margin:64px auto 28px;max-width:320px}
-.rvs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -24px;padding:6px 24px 14px;scroll-padding:0 24px;align-items:flex-start;overscroll-behavior-x:contain;overflow-y:hidden;transition:height .3s ease}
+.rvs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -24px;padding:6px 16px 14px;scroll-padding:0 16px;align-items:flex-start;overscroll-behavior-x:contain;overflow-y:hidden;transition:height .3s ease}
 .rvs::-webkit-scrollbar{display:none}
-.rv{flex:0 0 100%;scroll-snap-align:center;margin:0;padding:10px;border-radius:16px;background:linear-gradient(#fbf3e2,#efdfbd);border:1px solid var(--zol);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.rv{flex:0 0 calc(100% + 16px);scroll-snap-align:center;margin:0;padding:10px 12px;border-radius:16px;background:linear-gradient(#fbf3e2,#efdfbd);border:1px solid var(--zol);box-shadow:0 10px 24px rgba(0,0,0,.3)}
 .rv img{border-radius:10px;width:100%}
-.rv figcaption{margin:10px 6px 6px;font-size:14px;font-weight:600;color:#8a6a2d}
+.rv figcaption{margin:2px 0 10px;font-size:16px;font-weight:500;line-height:1.35;letter-spacing:-.15px;color:var(--txt);text-align:left}
+.rv figcaption b{font-size:18px;font-weight:700}
+.rv figcaption i{font-style:normal;font-weight:700;font-size:19px;line-height:1;color:#b88d45}
+@media(max-width:370px){.rv figcaption{font-size:15px;letter-spacing:-.2px}}
 .rnav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:10px}
 .rnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--zol);background:rgba(0,0,0,.18);color:var(--sl);font-size:24px;line-height:1;cursor:pointer}
 .rnav button:disabled{opacity:.35;cursor:default}
@@ -190,7 +193,7 @@ h2{margin:0 0 18px}.who h3{margin:64px 0 24px}
 .body{margin:0 0 16px;text-align:left}
 .cap{font-size:14px;font-weight:400;line-height:1.45;text-align:center;margin:0 0 12px;color:rgba(246,239,228,.82);letter-spacing:0;text-transform:none}
 .cap.etime{color:var(--zol2)}
-.rv figcaption{font-size:14px;font-weight:400}
+
 .gv.acc,.ec .fl,.yu2 .gv,.who .end,.scroll .gv{font-size:30px}
 .gv.acc,.who .end{text-align:center}
 .cap.hint{margin:24px 0 12px}.cap.etime{margin-top:4px}
@@ -296,14 +299,14 @@ footer{font-size:13px}
 <section class="who" id="b4">
   <h2>Знакомься</h2>
   <div class="yu"><img src="img/yulia-ava.jpg" alt="Юля Малина"><p class="body">Юля Малина. Живу в США и обучаю работе с нейросетями. Мой блог и бизнес ведёт команда ИИ-агентов. Через мои программы прошли больше 700 человек.</p></div>
-  <h3>Мои ученики уже отдали рутину нейросети</h3>
+  <h3>Мои ученицы уже отдали рутину нейросети</h3>
   <div class="rvs" id="rvs">
-    <figure class="rv"><img src="img/otz-1.jpg" alt="Отзыв Натальи"><figcaption>Наталья: документы для клиентов за несколько минут</figcaption></figure>
-    <figure class="rv"><img src="img/otz-2.jpg" alt="Отзыв Тати"><figcaption>Тати: бот ловит заявки на дизайн и готовит ответы</figcaption></figure>
-    <figure class="rv"><img src="img/otz-3.jpg" alt="Отзыв Александры"><figcaption>Александра: агент заполняет дневник сделок трейдера</figcaption></figure>
-    <figure class="rv"><img src="img/otz-4.jpg" alt="Отзыв Даши"><figcaption>Даша: собрала онлайн-фестиваль за пару дней</figcaption></figure>
-    <figure class="rv"><img src="img/otz-5.jpg" alt="Отзыв Эльвиры"><figcaption>Эльвира: распаковка личного бренда, которая окупила обучение</figcaption></figure>
-    <figure class="rv"><img src="img/otz-6.jpg" alt="Отзыв ученицы марафона"><figcaption>Ученица марафона: четыре агента вместо одного</figcaption></figure>
+    <figure class="rv"><figcaption><b>Наталья:</b> давно хотела отдать кому-то квоты, ордера, инвойсы <i>→</i> агент готовит их за несколько минут, в Excel и PDF</figcaption><img src="img/otz-1.jpg" alt="Отзыв Натальи"></figure>
+    <figure class="rv"><figcaption><b>Тати:</b> заявки на дизайн лежали в Notion <i>→</i> бот присылает подходящие в Telegram и пишет ответы клиентам</figcaption><img src="img/otz-2.jpg" alt="Отзыв Тати"></figure>
+    <figure class="rv"><figcaption><b>Александра:</b> дневник сделок и биржевые сводки <i>→</i> теперь их ведёт её агент</figcaption><img src="img/otz-3.jpg" alt="Отзыв Александры"></figure>
+    <figure class="rv"><figcaption><b>Даша:</b> фестиваль онлайн собрала за пару дней <i>→</i> а сама поехала в отпуск</figcaption><img src="img/otz-4.jpg" alt="Отзыв Даши"></figure>
+    <figure class="rv"><figcaption><b>Эльвира:</b> годы работы в терапии <i>→</i> окупила обучение после первого эфира</figcaption><img src="img/otz-5.jpg" alt="Отзыв Эльвиры"></figure>
+    <figure class="rv"><figcaption><b>Ирина:</b> хотела запустить одного агента <i>→</i> запустила уже четырёх</figcaption><img src="img/otz-6.jpg" alt="Отзыв Ирины"></figure>
   </div>
   <div class="rnav"><button type="button" id="rPrev" aria-label="Предыдущий отзыв">‹</button><span id="rNum" aria-live="polite">1 / 6</span><button type="button" id="rNext" aria-label="Следующий отзыв">›</button></div>
   <p class="gv end">Теперь твоя очередь</p>
