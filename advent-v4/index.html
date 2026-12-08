@@ -209,6 +209,9 @@ footer{font-size:13px}
 .faq p{margin:0 0 12px;font-size:16px;font-weight:400;line-height:1.5;color:var(--sl)}
 .faq b{color:var(--zol2);font-weight:700}
 .faq a{color:var(--sl);text-decoration:underline;text-decoration-color:var(--zol);text-underline-offset:3px}
+/* ==== ПЕРЕНОСЫ: без одиноких слов ==== */
+h1,h2,h3,.intro,.cap,.gv,.ec h3,.card h3,.why,.worth,.sub2,.yu2 .intro{text-wrap:balance}
+p,li,figcaption,.ec .z,.faq p,.pred span,.card p{text-wrap:pretty}
 @media(prefers-reduced-motion:reduce){.shk,.shk i,.shar.shaking img,.shar.shaking #globe,.t.today,.pl.today,.sheet.on .cookie img,.scroll.roll{animation:none}.pred,.sheet,.veil{transition:none}}
 @media(max-width:370px){.worth b{font-size:56px}.t{width:52px;height:60px}.t b{font-size:25px}.grid{max-width:300px}.cell b{font-size:30px}.big{font-size:56px}}
 @media(min-width:420px){.t{width:64px;height:70px}.grid{max-width:360px}}
@@ -429,9 +432,16 @@ const wd=d=>new Date(Date.UTC(2026,11,d)).getUTCDay();
  pv.onclick=()=>go(cur()-1);nx.onclick=()=>go(cur()+1);tr.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);items.forEach(f=>f.querySelector('img').addEventListener('load',upd));upd();}
 
 /* подзаголовок строго в две строки: уменьшаем кегль, пока обе строки влезают */
-const fitSub=()=>{const s=$('sub'),max=Math.min(20,innerWidth*.05);let fs=max;s.style.fontSize=fs+'px';const w=s.clientWidth-40;
+const fitSub=()=>{$('sub').classList.remove('wrap2');const s=$('sub'),max=Math.min(20,innerWidth*.05);let fs=max;s.style.fontSize=fs+'px';const w=s.clientWidth-40;
  while(fs>16&&[...s.children].some(c=>c.offsetWidth>w)){fs-=.25;s.style.fontSize=fs+'px'}
  s.classList.toggle('wrap2',[...s.children].some(c=>c.offsetWidth>w))};
+/* типограф: короткое слово приклеено к следующему, два последних слова строки вместе */
+const SHORT=/(^|[\s(«—])(в|и|с|к|о|у|а|я|на|по|для|но|не|из|от|до|за|без|под|над|про|при|что|как|или|её|его|мою|мой|моя|свой|твой|твою|это|уже)\s+/gi;
+const T=root=>{(root||document).querySelectorAll('h2,h3,.intro,.body,.cap,.dots li,.ec h3,.ec li,.ec .z,.stars li,.worth,.why,.then,.rv figcaption,.faq p,.yu p,.yu2 p,#predT,#cT,#cP,#cS,.sub2').forEach(el=>{
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,last=null;
+  while(n=w.nextNode()){n.nodeValue=n.nodeValue.replace(SHORT,(m,a,b)=>a+b+'\u00a0').replace(SHORT,(m,a,b)=>a+b+'\u00a0');if(n.nodeValue.trim())last=n}
+  if(last){const v=last.nodeValue,i=v.trimEnd().lastIndexOf(' ');if(i>0&&v.slice(i+1).trim().length<14)last.nodeValue=v.slice(0,i)+'\u00a0'+v.slice(i+1)}
+ })};
 fitSub();addEventListener('resize',fitSub);
 const R=782/640,OV=.115; /* низ картинки (рукав) уходит под кнопку на 8% высоты */
 const fitShar=()=>{const sh=$('shar'),top=document.querySelector('.h-top'),bot=document.querySelector('.h-bot'),col=document.querySelector('.wrap').clientWidth;
@@ -478,7 +488,7 @@ $('predX').onclick=e=>{e.stopPropagation();hidePred()};
 document.addEventListener('click',e=>{if(pred.classList.contains('on')&&!pred.contains(e.target)&&e.target.closest('#shk')===null)hidePred()});
 const shake=()=>{if(busy)return;busy=true;hidePred();shar.classList.add('shaking');if(navigator.vibrate)navigator.vibrate([40,60,40]);
  setTimeout(()=>shar.classList.remove('shaking'),950);snowGlobe(5600);
- setTimeout(()=>{busy=false;if(FF.length){$('predT').textContent=FF[idx%FF.length];idx++;pred.classList.add('on')}},1300)};
+ setTimeout(()=>{busy=false;if(FF.length){$('predT').textContent=FF[idx%FF.length];T($('pred'));idx++;pred.classList.add('on')}},1300)};
 $('shk').addEventListener('click',shake);
 
 /* календарь 7–25 */
@@ -494,7 +504,7 @@ const fill=d=>{cur=d;const [t,p,k]=CAL[d];const s=t==='s';
  $('cBub').textContent=k==='e'?'живой эфир':(s||k==='x')?'сюрприз':'смотри, что внутри';
  $('cS').textContent=isOpen(d)?'Уже открыт':`Откроется ${WDV[wd(d)]}, ${d} декабря`;
  ag=ag%4+1;$('cImg').src=`img/ag-${ag}.jpg`;const im=$('cImg');im.style.animation='none';void im.offsetWidth;im.style.animation='';
- const pv=$('cPrev'),nx=$('cNext');pv.textContent='‹ '+(d-1);nx.textContent=(d+1)+' ›';pv.hidden=d<=7;nx.hidden=d>=25};
+ const pv=$('cPrev'),nx=$('cNext');pv.textContent='‹ '+(d-1);nx.textContent=(d+1)+' ›';pv.hidden=d<=7;nx.hidden=d>=25;T($('card'))};
 const openDay=(d,btn)=>{lastBtn=btn||lastBtn;fill(d);sheet.classList.add('on');veil.classList.add('on');setTimeout(()=>$('cT').focus({preventScroll:true}),60);if(!history.state||!history.state.card)history.pushState({card:1},'')};
 const closeDay=(fromPop)=>{if(!sheet.classList.contains('on'))return;sheet.classList.remove('on');veil.classList.remove('on');if(lastBtn)lastBtn.focus({preventScroll:true});if(!fromPop&&history.state&&history.state.card)history.back()};
 grid.addEventListener('click',e=>{const b=e.target.closest('.pl');if(b)openDay(+b.dataset.d,b)});
@@ -519,6 +529,7 @@ const tickT=()=>{let s=Math.floor((DEADLINE-Date.now())/1000);
  $('tD').textContent=z(d);$('tH').textContent=z(hh);$('tM').textContent=z(m);$('tS').textContent=z(s);
  $('tDl').textContent=pl(d,'день','дня','дней');$('tHl').textContent=pl(hh,'час','часа','часов');$('tMl').textContent=pl(m,'минута','минуты','минут');$('tSl').textContent=pl(s,'секунда','секунды','секунд');return true};
 if(tickT()){const ti=setInterval(()=>{if(!tickT())clearInterval(ti)},1000)}
+T();fitSub();
 }
 </script>
 </body>
