@@ -445,7 +445,7 @@ const HSRC=((new URLSearchParams(location.search).get('utm_source')||'')).toLowe
 const HSENT={};
 window.__hit=e=>{if(HSENT[e])return;HSENT[e]=1;try{navigator.sendBeacon('https://167-233-67-142.sslip.io/advent/hit',new Blob([JSON.stringify({e:e,s:HSRC,v:VID})],{type:'text/plain'}))}catch(x){}};
 __hit('view');
-const DEADLINE=Date.UTC(2026,11,16,21,0,0); /* 17.12 00:00 по Москве */
+const DEADLINE=Date.UTC(2026,11,17,6,0,0); /* 16.12 Юля: 24 часа, до 17.12 01:00 по Майами = 09:00 по Москве */
 /* предсказания: [текст, показывать до дня включительно] */
 const F=[
  ['Каждую ночь нейросеть ищет для меня темы, и к утру готов список того, что сейчас смотрят. Как это устроено, покажу на эфире в четверг, 17 декабря.',17],
