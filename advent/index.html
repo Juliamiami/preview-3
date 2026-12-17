@@ -395,7 +395,7 @@ h1,h2,.who h3,.intro,.cap,.gv,.card h3,.ec h3,.why,.worth,.sub2,.rv figcaption,.
     <p class="worth">Всё это стоит минимум<b>36 000 ₽</b></p>
     <div class="seal"><img src="img/pechat.png" alt=""></div>
     <p class="yp">Твоя цена</p>
-    <div class="big" id="bigPrice">2 027 ₽ / 27 $</div>
+    <div class="big" id="bigPrice">2 990 ₽ / 33 $</div>
     <div id="pre">
       <p class="tl">До повышения цены</p>
       <div class="cells">
@@ -404,7 +404,6 @@ h1,h2,.who h3,.intro,.cap,.gv,.card h3,.ec h3,.why,.worth,.sub2,.rv figcaption,.
         <div class="cell"><b id="tM">00</b><span id="tMl">минут</span></div>
         <div class="cell"><b id="tS">00</b><span id="tSl">секунд</span></div>
       </div>
-      <p class="then">Потом 2 990 ₽ / 33 $</p>
     </div>
     <p class="why" id="why">Первый эфир в субботу, 12 декабря, в 20:00 по Москве. Каждому, кто придёт вживую, подарок от тайного Санты.</p>
     <a class="btn js-bot" href="https://t.me/ainsiders_club_bot?start=site">Войти в клуб</a>
@@ -445,7 +444,7 @@ const HSRC=((new URLSearchParams(location.search).get('utm_source')||'')).toLowe
 const HSENT={};
 window.__hit=e=>{if(HSENT[e])return;HSENT[e]=1;try{navigator.sendBeacon('https://167-233-67-142.sslip.io/advent/hit',new Blob([JSON.stringify({e:e,s:HSRC,v:VID})],{type:'text/plain'}))}catch(x){}};
 __hit('view');
-const DEADLINE=Date.UTC(2026,11,17,6,0,0); /* 16.12 Юля: 24 часа, до 17.12 01:00 по Майами = 09:00 по Москве */
+const DEADLINE=Date.UTC(2026,11,22,20,59,0); /* 17.12 Юля: таймер «до повышения» до 22.12 23:59 по Москве */
 /* предсказания: [текст, показывать до дня включительно] */
 const F=[
  ['Каждую ночь нейросеть ищет для меня темы, и к утру готов список того, что сейчас смотрят. Как это устроено, покажу на эфире в четверг, 17 декабря.',17],
@@ -654,7 +653,7 @@ if(!still&&'IntersectionObserver' in window){const io=new IntersectionObserver((
 const pl=(n,a,b,c2)=>{n=Math.abs(n)%100;const n1=n%10;return n>10&&n<20?c2:n1>1&&n1<5?b:n1===1?a:c2};
 const z=n=>String(n).padStart(2,'0');
 const tickT=()=>{let s=Math.floor((DEADLINE-Date.now())/1000);
- if(s<=0){$('pre').hidden=true;$('bigPrice').textContent='2 990 ₽ / 33 $';return false}
+ if(s<=0){$('pre').hidden=true;return false}
  const d=Math.floor(s/86400);s%=86400;const hh=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
  $('tD').textContent=z(d);$('tH').textContent=z(hh);$('tM').textContent=z(m);$('tS').textContent=z(s);
  $('tDl').textContent=pl(d,'день','дня','дней');$('tHl').textContent=pl(hh,'час','часа','часов');$('tMl').textContent=pl(m,'минута','минуты','минут');$('tSl').textContent=pl(s,'секунда','секунды','секунд');return true};
