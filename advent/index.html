@@ -531,7 +531,7 @@ if(document.fonts)document.fonts.ready.then(()=>{fitSub();fitShar();dispatchEven
 
 /* эфиры */
 const past=d=>day>d||(day===d&&hour>=23);
-$('ecards').innerHTML=EF.map(e=>`<article class="ec${past(e.d)?' past':''}"><div class="d"><b>${e.d}</b><span>${e.w} · дек</span><em>Запись внутри</em></div><div>${e.fl?`<p class="gv fl">${e.fl}</p>`:''}<h3>${e.t}</h3><ul class="eb">${e.b.map(x=>`<li>${x}</li>`).join('')}</ul><p class="z"><b>Заберёшь:</b> ${e.z}</p></div></article>`).join('');
+$('ecards').innerHTML=EF.map(e=>`<article class="ec${past(e.d)?' past':''}"><div class="d"><b>${e.d}</b><span>${e.w} · дек</span></div><div>${e.fl?`<p class="gv fl">${e.fl}</p>`:''}<h3>${e.t}</h3><ul class="eb">${e.b.map(x=>`<li>${x}</li>`).join('')}</ul><p class="z"><b>Заберёшь:</b> ${e.z}</p></div></article>`).join('');
 if(day>=23)$('live2').hidden=true;
 $('why').textContent=whyLine(day);
 
